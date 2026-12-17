@@ -1320,7 +1320,7 @@
     const/4 v5, 0x0
 
     :goto_ds_tv
-    const/4 v8, 0x6
+    array-length v8, v0
 
     if-ge v5, v8, :cond_ds_skip_tv
 
@@ -1328,9 +1328,9 @@
 
     if-eqz v8, :cond_ds_tv_next
 
-    const v9, 0x7f12091c
+    invoke-static {v5}, Lcom/ds/player/MkvMediaHelper;->getCustomFieldLabelResId(I)I
 
-    add-int/2addr v9, v5
+    move-result v9
 
     invoke-virtual {v1, v9, v8}, LTv;->b(ILjava/lang/String;)I
 

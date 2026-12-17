@@ -13672,6 +13672,16 @@
     <public type="string" name="ds_repo_url" id="0x7f120926" />
     <public type="string" name="ds_check_update_title" id="0x7f120927" />
     <public type="string" name="ds_check_update_summary" id="0x7f120928" />
+    <public type="string" name="ds_field_imdb_rating" id="0x7f120929" />
+    <public type="string" name="ds_field_genre" id="0x7f12092a" />
+    <public type="string" name="ds_field_country" id="0x7f12092b" />
+    <public type="string" name="ds_field_cast" id="0x7f12092c" />
+    <public type="string" name="ds_field_description" id="0x7f12092d" />
+    <public type="string" name="ds_field_year" id="0x7f12092e" />
+    <public type="string" name="ds_field_media_title" id="0x7f12092f" />
+    <public type="string" name="ds_field_show" id="0x7f120930" />
+    <public type="string" name="ds_field_season" id="0x7f120931" />
+    <public type="string" name="ds_field_episode" id="0x7f120932" />
     <public type="style" name="ActionBar.Title" id="0x7f130000" />
     <public type="style" name="ActionBarAuroraBlackStyle" id="0x7f130001" />
     <public type="style" name="ActionBarAuroraDarkStyle" id="0x7f130002" />

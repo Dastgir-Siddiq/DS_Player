@@ -974,40 +974,20 @@
 
     .line 372
     .line 373
-    const/16 v2, 0xf
+    invoke-static {}, Lcom/ds/player/MkvMediaHelper;->getGridFieldBits()[I
 
-    .line 374
-    .line 375
-    new-array v3, v2, [I
+    move-result-object v3
 
-    .line 376
-    .line 377
-    fill-array-data v3, :array_0
+    invoke-static {}, Lcom/ds/player/MkvMediaHelper;->getGridFieldStringIds()[I
 
-    .line 378
-    .line 379
-    .line 380
-    new-array v4, v2, [I
+    move-result-object v4
 
-    .line 381
-    .line 382
-    fill-array-data v4, :array_1
+    invoke-static {}, Lcom/ds/player/MkvMediaHelper;->getGridFieldIconIds()[I
 
-    .line 383
-    .line 384
-    .line 385
-    new-array v2, v2, [I
+    move-result-object v2
 
-    .line 386
-    .line 387
-    fill-array-data v2, :array_2
-
-    .line 388
-    .line 389
-    .line 390
     sget v5, LV90;->e:I
 
-    .line 391
     invoke-static {v5}, Lcom/ds/player/MkvMediaHelper;->buildFieldCheckedArray(I)[I
 
     move-result-object v5
@@ -1644,111 +1624,6 @@
     .line 787
     :goto_17
     return-void
-
-    .line 788
-    nop
-
-    .line 789
-    :array_0
-    .array-data 4
-        0x1
-        0x100
-        0x10
-        0x20
-        0x40
-        0x80
-        0x8
-        0x2
-        0x4
-        0x200
-        0x400
-        0x800
-        0x1000
-        0x2000
-        0x4000
-    .end array-data
-
-    .line 790
-    .line 791
-    .line 792
-    .line 793
-    .line 794
-    .line 795
-    .line 796
-    .line 797
-    .line 798
-    .line 799
-    .line 800
-    .line 801
-    .line 802
-    .line 803
-    .line 804
-    .line 805
-    .line 806
-    .line 807
-    .line 808
-    .line 809
-    .line 810
-    .line 811
-    :array_1
-    .array-data 4
-        0x7f12080e
-        0x7f12023f
-        0x7f12030e
-        0x7f1208eb
-        0x7f120241
-        0x7f120331
-        0x7f120246
-        0x7f120242
-        0x7f12022b
-        0x7f12091c
-        0x7f12091d
-        0x7f12091e
-        0x7f12091f
-        0x7f120920
-        0x7f120921
-    .end array-data
-
-    .line 812
-    .line 813
-    .line 814
-    .line 815
-    .line 816
-    .line 817
-    .line 818
-    .line 819
-    .line 820
-    .line 821
-    .line 822
-    .line 823
-    .line 824
-    .line 825
-    .line 826
-    .line 827
-    .line 828
-    .line 829
-    .line 830
-    .line 831
-    .line 832
-    .line 833
-    :array_2
-    .array-data 4
-        0x7f080165
-        0x7f080165
-        0x7f080165
-        0x7f080165
-        0x7f080165
-        0x7f080165
-        0x7f080165
-        0x7f080165
-        0x7f080165
-        0x7f080165
-        0x7f080165
-        0x7f080165
-        0x7f080165
-        0x7f080165
-        0x7f080165
-    .end array-data
 .end method
 
 .method public final onClick(Landroid/content/DialogInterface;I)V

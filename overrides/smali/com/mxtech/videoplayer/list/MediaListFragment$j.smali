@@ -47,7 +47,7 @@
     .line 6
     .line 7
     .line 8
-    const/16 v2, 0xf
+    const/16 v2, 0x19
 
     .line 9
     .line 10
@@ -317,13 +317,13 @@
     const/4 v4, 0x0
 
     :goto_ds_j_str
-    const/4 v5, 0x6
+    const/16 v5, 0x10
 
     if-ge v4, v5, :cond_ds_j_str_done
 
-    const v5, 0x7f12091c
+    invoke-static {v4}, Lcom/ds/player/MkvMediaHelper;->getCustomFieldLabelResId(I)I
 
-    add-int/2addr v5, v4
+    move-result v5
 
     invoke-virtual {v1, v5}, Landroidx/fragment/app/Fragment;->getString(I)Ljava/lang/String;
 
@@ -783,7 +783,7 @@
     const/4 v5, 0x0
 
     :goto_ds_j_chk
-    const/4 v6, 0x6
+    const/16 v6, 0x10
 
     if-ge v5, v6, :cond_ds_j_chk_done
 
@@ -951,111 +951,11 @@
     .line 28
     move-result v3
 
-    .line 29
-    packed-switch v3, :pswitch_data_0
+    invoke-static {v3}, Lcom/ds/player/MkvMediaHelper;->getFieldBitForDialogIndex(I)I
 
-    .line 30
-    .line 31
-    .line 32
-    goto :goto_1
+    move-result v3
 
-    .line 33
-    :pswitch_0
-    or-int/lit8 v2, v2, 0x4
-
-    .line 34
-    .line 35
-    goto :goto_1
-
-    .line 36
-    :pswitch_1
-    or-int/lit8 v2, v2, 0x2
-
-    .line 37
-    .line 38
-    goto :goto_1
-
-    .line 39
-    :pswitch_2
-    or-int/lit8 v2, v2, 0x8
-
-    .line 40
-    .line 41
-    goto :goto_1
-
-    .line 42
-    :pswitch_3
-    or-int/lit16 v2, v2, 0x80
-
-    .line 43
-    .line 44
-    goto :goto_1
-
-    .line 45
-    :pswitch_4
-    or-int/lit8 v2, v2, 0x40
-
-    .line 46
-    .line 47
-    goto :goto_1
-
-    .line 48
-    :pswitch_5
-    or-int/lit8 v2, v2, 0x20
-
-    .line 49
-    .line 50
-    goto :goto_1
-
-    .line 51
-    :pswitch_6
-    or-int/lit8 v2, v2, 0x10
-
-    .line 52
-    .line 53
-    goto :goto_1
-
-    .line 54
-    :pswitch_7
-    or-int/lit16 v2, v2, 0x100
-
-    .line 55
-    .line 56
-    goto :goto_1
-
-    .line 57
-    :pswitch_8
-    or-int/lit8 v2, v2, 0x1
-
-    goto :goto_1
-
-    :pswitch_9
-    or-int/lit16 v2, v2, 0x200
-
-    goto :goto_1
-
-    :pswitch_a
-    or-int/lit16 v2, v2, 0x400
-
-    goto :goto_1
-
-    :pswitch_b
-    or-int/lit16 v2, v2, 0x800
-
-    goto :goto_1
-
-    :pswitch_c
-    or-int/lit16 v2, v2, 0x1000
-
-    goto :goto_1
-
-    :pswitch_d
-    or-int/lit16 v2, v2, 0x2000
-
-    goto :goto_1
-
-    :pswitch_e
-    or-int/lit16 v2, v2, 0x4000
+    or-int/2addr v2, v3
 
     .line 58
     .line 59
@@ -1195,24 +1095,4 @@
     .line 120
     :cond_7
     return-void
-
-    .line 121
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_8
-        :pswitch_7
-        :pswitch_6
-        :pswitch_5
-        :pswitch_4
-        :pswitch_3
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
-        :pswitch_9
-        :pswitch_a
-        :pswitch_b
-        :pswitch_c
-        :pswitch_d
-        :pswitch_e
-    .end packed-switch
 .end method

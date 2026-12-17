@@ -2410,6 +2410,16 @@ This feature is intended to provide you with a more convenient way to explore, s
     <string name="ds_field_language">Language</string>
     <string name="ds_field_budget">Budget</string>
     <string name="ds_field_box_office">Box office</string>
+    <string name="ds_field_imdb_rating">IMDb rating</string>
+    <string name="ds_field_genre">Genre</string>
+    <string name="ds_field_country">Country</string>
+    <string name="ds_field_cast">Cast</string>
+    <string name="ds_field_description">Description</string>
+    <string name="ds_field_year">Year</string>
+    <string name="ds_field_media_title">Media title</string>
+    <string name="ds_field_show">Show</string>
+    <string name="ds_field_season">Season</string>
+    <string name="ds_field_episode">Episode</string>
     <string name="ds_version_summary">Version 1.0.0</string>
     <string name="ds_developer_title">Developer</string>
     <string name="ds_developer_name">Dastgir Siddiq</string>

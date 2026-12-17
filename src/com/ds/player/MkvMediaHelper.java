@@ -57,10 +57,23 @@ public final class MkvMediaHelper {
     public static final int BIT_LANGUAGE = 0x1000;
     public static final int BIT_BUDGET = 0x2000;
     public static final int BIT_BOX_OFFICE = 0x4000;
+    public static final int BIT_IMDB_RATING = 0x8000;
+    public static final int BIT_GENRE = 0x10000;
+    public static final int BIT_COUNTRY = 0x20000;
+    public static final int BIT_CAST = 0x40000;
+    public static final int BIT_DESCRIPTION = 0x80000;
+    public static final int BIT_YEAR = 0x100000;
+    public static final int BIT_MEDIA_TITLE = 0x200000;
+    public static final int BIT_SHOW = 0x400000;
+    public static final int BIT_SEASON = 0x800000;
+    public static final int BIT_EPISODE = 0x1000000;
 
     public static final int MASK_CUSTOM_FIELDS =
             BIT_DIRECTOR | BIT_RELEASE_DATE | BIT_RUNNING_TIME
-            | BIT_LANGUAGE | BIT_BUDGET | BIT_BOX_OFFICE;
+            | BIT_LANGUAGE | BIT_BUDGET | BIT_BOX_OFFICE
+            | BIT_IMDB_RATING | BIT_GENRE | BIT_COUNTRY
+            | BIT_CAST | BIT_DESCRIPTION | BIT_YEAR
+            | BIT_MEDIA_TITLE | BIT_SHOW | BIT_SEASON | BIT_EPISODE;
 
     public static final int MASK_ALL_KNOWN_FIELDS =
             BIT_THUMBNAIL | BIT_SIZE | BIT_DATE | BIT_PATH
@@ -73,7 +86,17 @@ public final class MkvMediaHelper {
     public static final int IDX_LANGUAGE = 3;
     public static final int IDX_BUDGET = 4;
     public static final int IDX_BOX_OFFICE = 5;
-    public static final int CUSTOM_FIELD_COUNT = 6;
+    public static final int IDX_IMDB_RATING = 6;
+    public static final int IDX_GENRE = 7;
+    public static final int IDX_COUNTRY = 8;
+    public static final int IDX_CAST = 9;
+    public static final int IDX_DESCRIPTION = 10;
+    public static final int IDX_YEAR = 11;
+    public static final int IDX_MEDIA_TITLE = 12;
+    public static final int IDX_SHOW = 13;
+    public static final int IDX_SEASON = 14;
+    public static final int IDX_EPISODE = 15;
+    public static final int CUSTOM_FIELD_COUNT = 16;
 
     // Resource IDs added to res/values/public.xml
     public static final int STR_DIRECTOR = 0x7f12091c;
@@ -82,20 +105,55 @@ public final class MkvMediaHelper {
     public static final int STR_LANGUAGE = 0x7f12091f;
     public static final int STR_BUDGET = 0x7f120920;
     public static final int STR_BOX_OFFICE = 0x7f120921;
+    public static final int STR_IMDB_RATING = 0x7f120929;
+    public static final int STR_GENRE = 0x7f12092a;
+    public static final int STR_COUNTRY = 0x7f12092b;
+    public static final int STR_CAST = 0x7f12092c;
+    public static final int STR_DESCRIPTION = 0x7f12092d;
+    public static final int STR_YEAR = 0x7f12092e;
+    public static final int STR_MEDIA_TITLE = 0x7f12092f;
+    public static final int STR_SHOW = 0x7f120930;
+    public static final int STR_SEASON = 0x7f120931;
+    public static final int STR_EPISODE = 0x7f120932;
 
     private static final int[] CUSTOM_BITS = {
         BIT_DIRECTOR, BIT_RELEASE_DATE, BIT_RUNNING_TIME,
-        BIT_LANGUAGE, BIT_BUDGET, BIT_BOX_OFFICE
+        BIT_LANGUAGE, BIT_BUDGET, BIT_BOX_OFFICE,
+        BIT_IMDB_RATING, BIT_GENRE, BIT_COUNTRY,
+        BIT_CAST, BIT_DESCRIPTION, BIT_YEAR,
+        BIT_MEDIA_TITLE, BIT_SHOW, BIT_SEASON, BIT_EPISODE
     };
 
     private static final int[] CUSTOM_STR_IDS = {
         STR_DIRECTOR, STR_RELEASE_DATE, STR_RUNNING_TIME,
-        STR_LANGUAGE, STR_BUDGET, STR_BOX_OFFICE
+        STR_LANGUAGE, STR_BUDGET, STR_BOX_OFFICE,
+        STR_IMDB_RATING, STR_GENRE, STR_COUNTRY,
+        STR_CAST, STR_DESCRIPTION, STR_YEAR,
+        STR_MEDIA_TITLE, STR_SHOW, STR_SEASON, STR_EPISODE
     };
 
     private static final String[] DEFAULT_LABELS = {
         "Director", "Release date", "Running time",
-        "Language", "Budget", "Box office"
+        "Language", "Budget", "Box office",
+        "IMDb rating", "Genre", "Country",
+        "Cast", "Description", "Year",
+        "Media title", "Show", "Season", "Episode"
+    };
+
+    private static final String[] CUSTOM_ANALYTICS_NAMES = {
+        "director", "releaseDate", "runningTime",
+        "language", "budget", "boxOffice",
+        "imdbRating", "genre", "country",
+        "cast", "description", "mediaYear",
+        "mediaTitle", "show", "season", "episode"
+    };
+
+    private static final String[] CUSTOM_DB_COLS = {
+        "director", "release_date", "running_time",
+        "language", "budget", "box_office",
+        "imdb_rating", "genre", "country",
+        "cast_members", "description", "media_year",
+        "media_title", "show_name", "season_num", "episode_id"
     };
 
     private static final int[] GRID_FIELD_BITS = {
@@ -103,12 +161,30 @@ public final class MkvMediaHelper {
         BIT_PLAYED_TIME, BIT_RESOLUTION, BIT_FRAME_RATE,
         BIT_PATH, BIT_SIZE, BIT_DATE,
         BIT_DIRECTOR, BIT_RELEASE_DATE, BIT_RUNNING_TIME,
-        BIT_LANGUAGE, BIT_BUDGET, BIT_BOX_OFFICE
+        BIT_LANGUAGE, BIT_BUDGET, BIT_BOX_OFFICE,
+        BIT_IMDB_RATING, BIT_GENRE, BIT_COUNTRY,
+        BIT_CAST, BIT_DESCRIPTION, BIT_YEAR,
+        BIT_MEDIA_TITLE, BIT_SHOW, BIT_SEASON, BIT_EPISODE
     };
+
+    private static final int[] GRID_FIELD_STR_IDS = {
+        0x7f12080e, 0x7f12023f, 0x7f12030e,
+        0x7f1208eb, 0x7f120241, 0x7f120331,
+        0x7f120246, 0x7f120242, 0x7f12022b,
+        STR_DIRECTOR, STR_RELEASE_DATE, STR_RUNNING_TIME,
+        STR_LANGUAGE, STR_BUDGET, STR_BOX_OFFICE,
+        STR_IMDB_RATING, STR_GENRE, STR_COUNTRY,
+        STR_CAST, STR_DESCRIPTION, STR_YEAR,
+        STR_MEDIA_TITLE, STR_SHOW, STR_SEASON, STR_EPISODE
+    };
+
+    private static final int ICON_OPTIONS_MENU_FIELD = 0x7f080165;
 
     // Matroska EBML Element IDs
     private static final long ID_EBML = 0x1A45DFA3L;
     private static final long ID_SEGMENT = 0x18538067L;
+    private static final long ID_INFO = 0x1549A966L;
+    private static final long ID_INFO_TITLE = 0x7BA9L;
     private static final long ID_SEEK_HEAD = 0x114D9B74L;
     private static final long ID_SEEK = 0x4DBBL;
     private static final long ID_SEEK_ID = 0x53ABL;
@@ -178,7 +254,7 @@ public final class MkvMediaHelper {
 
     private static final class MetaDbHelper extends SQLiteOpenHelper {
         private static final String DB_NAME = "ds_mkv_meta.db";
-        private static final int DB_VERSION = 1;
+        private static final int DB_VERSION = 2;
 
         MetaDbHelper(Context context) {
             super(context, DB_NAME, null, DB_VERSION);
@@ -186,16 +262,16 @@ public final class MkvMediaHelper {
 
         @Override
         public void onCreate(SQLiteDatabase db) {
-            db.execSQL("CREATE TABLE IF NOT EXISTS mkv_meta ("
+            StringBuilder sql = new StringBuilder(
+                    "CREATE TABLE IF NOT EXISTS mkv_meta ("
                     + "path TEXT PRIMARY KEY, "
                     + "size INTEGER NOT NULL, "
-                    + "mtime INTEGER NOT NULL, "
-                    + "director TEXT, "
-                    + "release_date TEXT, "
-                    + "running_time TEXT, "
-                    + "language TEXT, "
-                    + "budget TEXT, "
-                    + "box_office TEXT)");
+                    + "mtime INTEGER NOT NULL");
+            for (int i = 0; i < CUSTOM_DB_COLS.length; i++) {
+                sql.append(", ").append(CUSTOM_DB_COLS[i]).append(" TEXT");
+            }
+            sql.append(")");
+            db.execSQL(sql.toString());
         }
 
         @Override
@@ -272,7 +348,7 @@ public final class MkvMediaHelper {
                     editor.putInt("list.fields.2", updatedFields);
                     editor.putBoolean("ds.fields.custom_v1", true);
                 }
-                if (!prefs.getBoolean("ds.fields.fix_v2", false)) {
+                if (!prefs.getBoolean("ds.fields.fix_v3", false)) {
                     if (updatedFields == 0) {
                         updatedFields = BIT_THUMBNAIL | BIT_EXTENSION | BIT_RESOLUTION
                                 | BIT_DURATION | MASK_CUSTOM_FIELDS;
@@ -284,6 +360,7 @@ public final class MkvMediaHelper {
                     }
                     editor.putInt("list.fields.2", updatedFields);
                     editor.putBoolean("ds.fields.fix_v2", true);
+                    editor.putBoolean("ds.fields.fix_v3", true);
                 }
                 if (!prefs.getBoolean("ds.thumb_cache_v2", false)) {
                     needsThumbClear = true;
@@ -383,9 +460,12 @@ public final class MkvMediaHelper {
         Cursor cursor = null;
         try {
             SQLiteDatabase db = helper.getReadableDatabase();
-            cursor = db.rawQuery(
-                    "SELECT path, size, mtime, director, release_date, running_time, "
-                    + "language, budget, box_office FROM mkv_meta", null);
+            StringBuilder query = new StringBuilder("SELECT path, size, mtime");
+            for (int i = 0; i < CUSTOM_DB_COLS.length; i++) {
+                query.append(", ").append(CUSTOM_DB_COLS[i]);
+            }
+            query.append(" FROM mkv_meta");
+            cursor = db.rawQuery(query.toString(), null);
             while (cursor.moveToNext()) {
                 String path = cursor.getString(0);
                 long size = cursor.getLong(1);
@@ -418,16 +498,19 @@ public final class MkvMediaHelper {
         }
         try {
             SQLiteDatabase db = helper.getWritableDatabase();
-            Object[] bindArgs = new Object[] {
-                path, Long.valueOf(size), Long.valueOf(mtime),
-                vals[0], vals[1], vals[2], vals[3], vals[4], vals[5]
-            };
-            db.execSQL(
-                    "INSERT OR REPLACE INTO mkv_meta "
-                    + "(path, size, mtime, director, release_date, running_time, "
-                    + "language, budget, box_office) "
-                    + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                    bindArgs);
+            StringBuilder sql = new StringBuilder("INSERT OR REPLACE INTO mkv_meta (path, size, mtime");
+            StringBuilder placeholders = new StringBuilder("VALUES (?, ?, ?");
+            Object[] bindArgs = new Object[3 + CUSTOM_FIELD_COUNT];
+            bindArgs[0] = path;
+            bindArgs[1] = Long.valueOf(size);
+            bindArgs[2] = Long.valueOf(mtime);
+            for (int i = 0; i < CUSTOM_FIELD_COUNT; i++) {
+                sql.append(", ").append(CUSTOM_DB_COLS[i]);
+                placeholders.append(", ?");
+                bindArgs[3 + i] = i < vals.length ? vals[i] : null;
+            }
+            sql.append(") ").append(placeholders).append(")");
+            db.execSQL(sql.toString(), bindArgs);
         } catch (Throwable t) {
             Log.w(TAG, "saveToDatabase failed", t);
         }
@@ -441,10 +524,12 @@ public final class MkvMediaHelper {
         Cursor cursor = null;
         try {
             SQLiteDatabase db = helper.getReadableDatabase();
-            cursor = db.rawQuery(
-                    "SELECT size, mtime, director, release_date, running_time, "
-                    + "language, budget, box_office FROM mkv_meta WHERE path=?",
-                    new String[] { path });
+            StringBuilder query = new StringBuilder("SELECT size, mtime");
+            for (int i = 0; i < CUSTOM_DB_COLS.length; i++) {
+                query.append(", ").append(CUSTOM_DB_COLS[i]);
+            }
+            query.append(" FROM mkv_meta WHERE path=?");
+            cursor = db.rawQuery(query.toString(), new String[] { path });
             if (cursor.moveToFirst()) {
                 long size = cursor.getLong(0);
                 long mtime = cursor.getLong(1);
@@ -467,8 +552,47 @@ public final class MkvMediaHelper {
         return null;
     }
 
+    public static int[] getGridFieldBits() {
+        return GRID_FIELD_BITS.clone();
+    }
+
+    public static int[] getGridFieldStringIds() {
+        return GRID_FIELD_STR_IDS.clone();
+    }
+
+    public static int[] getGridFieldIconIds() {
+        int[] icons = new int[GRID_FIELD_BITS.length];
+        Arrays.fill(icons, ICON_OPTIONS_MENU_FIELD);
+        return icons;
+    }
+
+    public static int getCustomFieldLabelResId(int customIdx) {
+        if (customIdx >= 0 && customIdx < CUSTOM_STR_IDS.length) {
+            return CUSTOM_STR_IDS[customIdx];
+        }
+        return STR_DIRECTOR;
+    }
+
+    public static int getFieldBitForDialogIndex(int index) {
+        if (index >= 0 && index < GRID_FIELD_BITS.length) {
+            return GRID_FIELD_BITS[index];
+        }
+        return 0;
+    }
+
+    public static void appendCustomFieldNames(StringBuilder sb, int fieldsMask) {
+        if (sb == null || (fieldsMask & MASK_CUSTOM_FIELDS) == 0) {
+            return;
+        }
+        for (int i = 0; i < CUSTOM_BITS.length; i++) {
+            if ((fieldsMask & CUSTOM_BITS[i]) != 0) {
+                sb.append(CUSTOM_ANALYTICS_NAMES[i]).append(',');
+            }
+        }
+    }
+
     /**
-     * Used by k90.smali to populate checked state of all 15 View->Fields items.
+     * Used by k90.smali to populate checked state of all View->Fields items.
      */
     public static int[] buildFieldCheckedArray(int mask) {
         int[] checked = new int[GRID_FIELD_BITS.length];
@@ -480,47 +604,19 @@ public final class MkvMediaHelper {
 
     /**
      * Used by p90.smali when applying View->Fields selection.
-     * Accepts either direct field bitmasks (0x1..0x4000 from Lm90.a / k90.smali)
+     * Accepts either direct field bitmasks (0x1..0x1000000 from Lm90.a / k90.smali)
      * or string resource IDs (0x7f12....) for compatibility.
      */
     public static int accumulateFieldBit(int mask, int idOrBit) {
         if (idOrBit > 0 && (idOrBit & ~MASK_ALL_KNOWN_FIELDS) == 0) {
             return mask | idOrBit;
         }
-        switch (idOrBit) {
-            case 0x7f12080e: // thumbnail
-                return mask | BIT_THUMBNAIL;
-            case 0x7f120242: // detail_size
-                return mask | BIT_SIZE;
-            case 0x7f12022b: // detail_date
-                return mask | BIT_DATE;
-            case 0x7f120246: // detail_uri
-                return mask | BIT_PATH;
-            case 0x7f12030e: // file_extension
-                return mask | BIT_EXTENSION;
-            case 0x7f1208eb: // watch_time
-                return mask | BIT_PLAYED_TIME;
-            case 0x7f120241: // detail_resolution
-                return mask | BIT_RESOLUTION;
-            case 0x7f120331: // frame_rate
-                return mask | BIT_FRAME_RATE;
-            case 0x7f12023f: // detail_playtime
-                return mask | BIT_DURATION;
-            case STR_DIRECTOR:
-                return mask | BIT_DIRECTOR;
-            case STR_RELEASE_DATE:
-                return mask | BIT_RELEASE_DATE;
-            case STR_RUNNING_TIME:
-                return mask | BIT_RUNNING_TIME;
-            case STR_LANGUAGE:
-                return mask | BIT_LANGUAGE;
-            case STR_BUDGET:
-                return mask | BIT_BUDGET;
-            case STR_BOX_OFFICE:
-                return mask | BIT_BOX_OFFICE;
-            default:
-                return mask;
+        for (int i = 0; i < GRID_FIELD_STR_IDS.length; i++) {
+            if (GRID_FIELD_STR_IDS[i] == idOrBit) {
+                return mask | GRID_FIELD_BITS[i];
+            }
         }
+        return mask;
     }
 
     private static String getLabel(int index) {
@@ -859,6 +955,7 @@ public final class MkvMediaHelper {
             Set<Long> visitedSeekHeads = new HashSet<Long>();
 
             boolean tagsFound = false;
+            boolean infoFound = false;
             long scanLimit = Math.min(segEnd, segDataStart + MAX_HEADER_SCAN_BYTES);
             pos = segDataStart;
             for (int i = 0; i < 128 && pos < scanLimit; i++) {
@@ -873,6 +970,9 @@ public final class MkvMediaHelper {
                 if (child.id == ID_SEEK_HEAD) {
                     visitedSeekHeads.add(Long.valueOf(pos));
                     parseSeekHead(raf, child.dataOffset, Math.min(segEnd, child.endOffset), seekPositions);
+                } else if (child.id == ID_INFO) {
+                    parseSegmentInfoTitle(raf, child.dataOffset, Math.min(segEnd, child.endOffset), result);
+                    infoFound = true;
                 } else if (child.id == ID_TAGS) {
                     long tagEnd = Math.min(segEnd, child.endOffset);
                     if (tagEnd - child.dataOffset <= MAX_TAGS_BYTES) {
@@ -884,6 +984,21 @@ public final class MkvMediaHelper {
                     break;
                 }
                 pos = child.endOffset;
+            }
+
+            if (!infoFound) {
+                resolveSeekTarget(raf, segDataStart, segEnd, seekPositions, visitedSeekHeads, ID_INFO, 2);
+                Long infoRel = seekPositions.get(Long.valueOf(ID_INFO));
+                if (infoRel != null) {
+                    long absInfo = segDataStart + infoRel.longValue();
+                    if (absInfo >= segDataStart && absInfo < segEnd) {
+                        raf.seek(absInfo);
+                        EbmlElement infoEl = readNextElement(raf, segEnd);
+                        if (infoEl != null && infoEl.id == ID_INFO) {
+                            parseSegmentInfoTitle(raf, infoEl.dataOffset, Math.min(segEnd, infoEl.endOffset), result);
+                        }
+                    }
+                }
             }
 
             // Follow SeekHead pointers if Tags was placed after Cluster (e.g., mkvmerge / mkvpropedit at EOF)
@@ -910,6 +1025,32 @@ public final class MkvMediaHelper {
             closeQuietly(raf);
         }
         return result;
+    }
+
+    private static void parseSegmentInfoTitle(
+            RandomAccessFile raf, long start, long end, String[] out) throws IOException {
+        if (out[IDX_MEDIA_TITLE] != null) {
+            return;
+        }
+        long pos = start;
+        while (pos < end) {
+            raf.seek(pos);
+            EbmlElement el = readNextElement(raf, end);
+            if (el == null) {
+                break;
+            }
+            if (el.id == ID_INFO_TITLE && el.size > 0 && el.size <= 4096) {
+                String titleVal = cleanTagValue(readUtf8String(raf, (int) el.size));
+                if (titleVal.length() > 0) {
+                    out[IDX_MEDIA_TITLE] = titleVal;
+                    return;
+                }
+            }
+            if (el.endOffset <= pos) {
+                break;
+            }
+            pos = el.endOffset;
+        }
     }
 
     public static byte[] extractMatroskaCoverBytes(File file) {
@@ -1198,10 +1339,6 @@ public final class MkvMediaHelper {
                                 if (out[idx] == null) {
                                     out[idx] = val;
                                 }
-                            } else if ("DATE".equals(normKey)) {
-                                if (fallbackReleaseDate == null) {
-                                    fallbackReleaseDate = val;
-                                }
                             } else if ("DURATION".equals(normKey)) {
                                 if (fallbackDuration == null) {
                                     fallbackDuration = val;
@@ -1311,6 +1448,37 @@ public final class MkvMediaHelper {
         if ("BOXOFFICE".equals(normKey) || "GROSS".equals(normKey)) {
             return IDX_BOX_OFFICE;
         }
+        if ("IMDBRATING".equals(normKey) || "RATING".equals(normKey)) {
+            return IDX_IMDB_RATING;
+        }
+        if ("GENRE".equals(normKey) || "GENRES".equals(normKey)) {
+            return IDX_GENRE;
+        }
+        if ("COUNTRY".equals(normKey) || "COUNTRIES".equals(normKey)) {
+            return IDX_COUNTRY;
+        }
+        if ("CAST".equals(normKey) || "STARRING".equals(normKey) || "ACTORS".equals(normKey)) {
+            return IDX_CAST;
+        }
+        if ("DESCRIPTION".equals(normKey) || "SYNOPSIS".equals(normKey)
+                || "SUMMARY".equals(normKey) || "PLOT".equals(normKey)) {
+            return IDX_DESCRIPTION;
+        }
+        if ("DATE".equals(normKey) || "YEAR".equals(normKey)) {
+            return IDX_YEAR;
+        }
+        if ("TITLE".equals(normKey)) {
+            return IDX_MEDIA_TITLE;
+        }
+        if ("SHOW".equals(normKey) || "TVSHOW".equals(normKey) || "SERIES".equals(normKey)) {
+            return IDX_SHOW;
+        }
+        if ("SEASONNUMBER".equals(normKey) || "SEASON".equals(normKey)) {
+            return IDX_SEASON;
+        }
+        if ("EPISODEID".equals(normKey) || "EPISODE".equals(normKey)) {
+            return IDX_EPISODE;
+        }
         return -1;
     }
 
@@ -1319,6 +1487,7 @@ public final class MkvMediaHelper {
             return "";
         }
         String stripped = HTML_COMMENT_PATTERN.matcher(rawValue).replaceAll("");
+        stripped = stripped.replace("[[", "").replace("]]", "");
         return stripped.trim();
     }
 
@@ -1435,7 +1604,7 @@ public final class MkvMediaHelper {
         try {
             raf = new RandomAccessFile(file, "r");
             long len = raf.length();
-            scanMp4BoxForMoov(raf, 0, len, out);
+            scanMp4BoxForMoov(raf, 0, len, new java.util.ArrayList<String>(), out);
         } catch (Throwable ignored) {
         } finally {
             closeQuietly(raf);
@@ -1443,7 +1612,7 @@ public final class MkvMediaHelper {
     }
 
     private static void scanMp4BoxForMoov(
-            RandomAccessFile raf, long start, long end, String[] out) throws IOException {
+            RandomAccessFile raf, long start, long end, java.util.List<String> mdtaKeys, String[] out) throws IOException {
         long pos = start;
         for (int i = 0; i < 64 && pos + 8 <= end; i++) {
             raf.seek(pos);
@@ -1463,21 +1632,62 @@ public final class MkvMediaHelper {
             }
             long boxEnd = pos + size;
             if ("moov".equals(type) || "udta".equals(type)) {
-                scanMp4BoxForMoov(raf, pos + headerSize, boxEnd, out);
+                scanMp4BoxForMoov(raf, pos + headerSize, boxEnd, mdtaKeys, out);
             } else if ("meta".equals(type)) {
-                // FullBox (4 bytes version/flags) before child boxes
-                if (pos + headerSize + 4 < boxEnd) {
-                    scanMp4BoxForMoov(raf, pos + headerSize + 4, boxEnd, out);
+                long metaStart = detectMp4MetaChildStart(raf, pos + headerSize, boxEnd);
+                if (metaStart < boxEnd) {
+                    java.util.List<String> localKeys = new java.util.ArrayList<String>();
+                    scanMp4BoxForMoov(raf, metaStart, boxEnd, localKeys, out);
                 }
+            } else if ("keys".equals(type)) {
+                parseMp4Keys(raf, pos + headerSize, boxEnd, mdtaKeys);
             } else if ("ilst".equals(type)) {
-                parseMp4Ilst(raf, pos + headerSize, boxEnd, out);
+                parseMp4Ilst(raf, pos + headerSize, boxEnd, mdtaKeys, out);
             }
             pos = boxEnd;
         }
     }
 
+    private static long detectMp4MetaChildStart(RandomAccessFile raf, long payloadStart, long boxEnd) throws IOException {
+        if (payloadStart + 8 <= boxEnd) {
+            raf.seek(payloadStart + 4);
+            byte[] b = new byte[4];
+            raf.readFully(b);
+            String tag = new String(b, StandardCharsets.US_ASCII);
+            if ("hdlr".equals(tag) || "keys".equals(tag) || "ilst".equals(tag)) {
+                return payloadStart;
+            }
+        }
+        return payloadStart + 4;
+    }
+
+    private static void parseMp4Keys(
+            RandomAccessFile raf, long start, long end, java.util.List<String> keys) throws IOException {
+        if (start + 8 > end) {
+            return;
+        }
+        raf.seek(start + 4);
+        long entryCount = raf.readInt() & 0xFFFFFFFFL;
+        long pos = start + 8;
+        for (long i = 0; i < entryCount && pos + 8 <= end && i < 512; i++) {
+            raf.seek(pos);
+            long keySize = raf.readInt() & 0xFFFFFFFFL;
+            if (keySize < 8 || pos + keySize > end) {
+                break;
+            }
+            int nameLen = (int) (keySize - 8);
+            if (nameLen > 0 && nameLen <= 1024) {
+                raf.seek(pos + 8);
+                keys.add(readUtf8String(raf, nameLen));
+            } else {
+                keys.add("");
+            }
+            pos += keySize;
+        }
+    }
+
     private static void parseMp4Ilst(
-            RandomAccessFile raf, long start, long end, String[] out) throws IOException {
+            RandomAccessFile raf, long start, long end, java.util.List<String> mdtaKeys, String[] out) throws IOException {
         long pos = start;
         for (int i = 0; i < 256 && pos + 8 <= end; i++) {
             raf.seek(pos);
@@ -1491,9 +1701,81 @@ public final class MkvMediaHelper {
             long boxEnd = pos + size;
             if ("----".equals(type)) {
                 parseMp4Freeform(raf, pos + 8, boxEnd, out);
+            } else if (typeBytes[0] == 0 && typeBytes[1] == 0) {
+                int keyIdx = ((typeBytes[2] & 0xFF) << 8) | (typeBytes[3] & 0xFF);
+                if (keyIdx >= 1 && keyIdx <= mdtaKeys.size()) {
+                    String rawKey = mdtaKeys.get(keyIdx - 1);
+                    int mappedIdx = mapKeyToFieldIndex(normalizeTagKey(rawKey));
+                    if (mappedIdx >= 0 && out[mappedIdx] == null) {
+                        String val = readMp4IlstDataValue(raf, pos + 8, boxEnd, mappedIdx == IDX_SEASON);
+                        if (val != null && val.length() > 0) {
+                            out[mappedIdx] = val;
+                        }
+                    }
+                }
+            } else {
+                int mappedIdx = mapMp4AtomTypeToFieldIndex(typeBytes);
+                if (mappedIdx >= 0 && out[mappedIdx] == null) {
+                    String atomVal = readMp4IlstDataValue(raf, pos + 8, boxEnd, mappedIdx == IDX_SEASON);
+                    if (atomVal != null && atomVal.length() > 0) {
+                        out[mappedIdx] = atomVal;
+                    }
+                }
             }
             pos = boxEnd;
         }
+    }
+
+    private static int mapMp4AtomTypeToFieldIndex(byte[] typeBytes) {
+        int b0 = typeBytes[0] & 0xFF;
+        String ascii = new String(typeBytes, StandardCharsets.ISO_8859_1);
+        if (b0 == 0xA9) {
+            String suffix = ascii.substring(1);
+            if ("nam".equals(suffix)) return IDX_MEDIA_TITLE;
+            if ("day".equals(suffix)) return IDX_YEAR;
+            if ("gen".equals(suffix)) return IDX_GENRE;
+            if ("cmt".equals(suffix)) return IDX_DESCRIPTION;
+            return -1;
+        }
+        if ("desc".equals(ascii) || "ldes".equals(ascii)) return IDX_DESCRIPTION;
+        if ("gnre".equals(ascii)) return IDX_GENRE;
+        if ("tvsh".equals(ascii)) return IDX_SHOW;
+        if ("tvsn".equals(ascii)) return IDX_SEASON;
+        if ("tven".equals(ascii)) return IDX_EPISODE;
+        return -1;
+    }
+
+    private static String readMp4IlstDataValue(
+            RandomAccessFile raf, long start, long end, boolean allowInteger) throws IOException {
+        long pos = start;
+        while (pos + 8 <= end) {
+            raf.seek(pos);
+            long size = raf.readInt() & 0xFFFFFFFFL;
+            byte[] subType = new byte[4];
+            raf.readFully(subType);
+            if (size < 8 || pos + size > end) {
+                break;
+            }
+            if ("data".equals(new String(subType, StandardCharsets.US_ASCII)) && size > 16 && size <= 65536) {
+                raf.seek(pos + 8);
+                int dataType = raf.readInt();
+                raf.seek(pos + 16);
+                int payloadLen = (int) (size - 16);
+                if (dataType == 21 || dataType == 0) {
+                    if (allowInteger && payloadLen >= 1 && payloadLen <= 8) {
+                        return String.valueOf(readUInt(raf, payloadLen));
+                    }
+                } else {
+                    String raw = readUtf8String(raf, payloadLen);
+                    String cleaned = cleanTagValue(raw);
+                    if (cleaned.length() > 0) {
+                        return cleaned;
+                    }
+                }
+            }
+            pos += size;
+        }
+        return null;
     }
 
     private static void parseMp4Freeform(

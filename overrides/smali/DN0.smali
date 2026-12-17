@@ -673,70 +673,8 @@
     :cond_10
     sget v5, LV90;->e:I
 
-    and-int/lit16 v5, v5, 0x200
+    invoke-static {v2, v5}, Lcom/ds/player/MkvMediaHelper;->appendCustomFieldNames(Ljava/lang/StringBuilder;I)V
 
-    if-eqz v5, :cond_ds_dn1
-
-    const-string v5, "director,"
-
-    invoke-virtual {v2, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    :cond_ds_dn1
-    sget v5, LV90;->e:I
-
-    and-int/lit16 v5, v5, 0x400
-
-    if-eqz v5, :cond_ds_dn2
-
-    const-string v5, "releaseDate,"
-
-    invoke-virtual {v2, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    :cond_ds_dn2
-    sget v5, LV90;->e:I
-
-    and-int/lit16 v5, v5, 0x800
-
-    if-eqz v5, :cond_ds_dn3
-
-    const-string v5, "runningTime,"
-
-    invoke-virtual {v2, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    :cond_ds_dn3
-    sget v5, LV90;->e:I
-
-    and-int/lit16 v5, v5, 0x1000
-
-    if-eqz v5, :cond_ds_dn4
-
-    const-string v5, "language,"
-
-    invoke-virtual {v2, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    :cond_ds_dn4
-    sget v5, LV90;->e:I
-
-    and-int/lit16 v5, v5, 0x2000
-
-    if-eqz v5, :cond_ds_dn5
-
-    const-string v5, "budget,"
-
-    invoke-virtual {v2, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    :cond_ds_dn5
-    sget v5, LV90;->e:I
-
-    and-int/lit16 v5, v5, 0x4000
-
-    if-eqz v5, :cond_ds_dn6
-
-    const-string v5, "boxOffice,"
-
-    invoke-virtual {v2, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    :cond_ds_dn6
     invoke-virtual {v2}, Ljava/lang/StringBuilder;->length()I
 
     .line 245
