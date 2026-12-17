@@ -32,7 +32,15 @@ public class MkvTestMain {
         int acc = 0;
         acc = MkvMediaHelper.accumulateFieldBit(acc, 0x7f12091c);
         acc = MkvMediaHelper.accumulateFieldBit(acc, 0x7f120921);
-        System.out.printf("Accumulated bits: 0x%x (expected 0x4200)%n", acc);
+        System.out.printf("Accumulated bits (resId): 0x%x (expected 0x4200)%n", acc);
+        int bitAcc = 0;
+        bitAcc = MkvMediaHelper.accumulateFieldBit(bitAcc, MkvMediaHelper.BIT_THUMBNAIL);
+        bitAcc = MkvMediaHelper.accumulateFieldBit(bitAcc, MkvMediaHelper.BIT_DIRECTOR);
+        bitAcc = MkvMediaHelper.accumulateFieldBit(bitAcc, MkvMediaHelper.BIT_BOX_OFFICE);
+        System.out.printf("Accumulated bits (mask): 0x%x (expected 0x4201)%n", bitAcc);
+        if (acc != 0x4200 || bitAcc != 0x4201) {
+            throw new AssertionError("accumulateFieldBit check failed");
+        }
         System.out.println("compareVersions(v1.0.1, 1.0.0) = " + AboutPreferenceFragment.compareVersions("v1.0.1", "1.0.0"));
         System.out.println("compareVersions(v1.0.0, 1.0.0) = " + AboutPreferenceFragment.compareVersions("v1.0.0", "1.0.0"));
     }

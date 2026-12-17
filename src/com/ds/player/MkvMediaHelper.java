@@ -62,6 +62,11 @@ public final class MkvMediaHelper {
             BIT_DIRECTOR | BIT_RELEASE_DATE | BIT_RUNNING_TIME
             | BIT_LANGUAGE | BIT_BUDGET | BIT_BOX_OFFICE;
 
+    public static final int MASK_ALL_KNOWN_FIELDS =
+            BIT_THUMBNAIL | BIT_SIZE | BIT_DATE | BIT_PATH
+            | BIT_EXTENSION | BIT_PLAYED_TIME | BIT_RESOLUTION
+            | BIT_FRAME_RATE | BIT_DURATION | MASK_CUSTOM_FIELDS;
+
     public static final int IDX_DIRECTOR = 0;
     public static final int IDX_RELEASE_DATE = 1;
     public static final int IDX_RUNNING_TIME = 2;
@@ -267,12 +272,26 @@ public final class MkvMediaHelper {
                     editor.putInt("list.fields.2", updatedFields);
                     editor.putBoolean("ds.fields.custom_v1", true);
                 }
-                if (!prefs.getBoolean("ds.thumb_cache_v1", false)) {
+                if (!prefs.getBoolean("ds.fields.fix_v2", false)) {
+                    if (updatedFields == 0) {
+                        updatedFields = BIT_THUMBNAIL | BIT_EXTENSION | BIT_RESOLUTION
+                                | BIT_DURATION | MASK_CUSTOM_FIELDS;
+                    } else {
+                        updatedFields = updatedFields | BIT_THUMBNAIL | MASK_CUSTOM_FIELDS;
+                    }
+                    if (editor == null) {
+                        editor = prefs.edit();
+                    }
+                    editor.putInt("list.fields.2", updatedFields);
+                    editor.putBoolean("ds.fields.fix_v2", true);
+                }
+                if (!prefs.getBoolean("ds.thumb_cache_v2", false)) {
                     needsThumbClear = true;
                     if (editor == null) {
                         editor = prefs.edit();
                     }
                     editor.putBoolean("ds.thumb_cache_v1", true);
+                    editor.putBoolean("ds.thumb_cache_v2", true);
                 }
                 if (editor != null) {
                     editor.apply();
@@ -460,10 +479,15 @@ public final class MkvMediaHelper {
     }
 
     /**
-     * Used by p90.smali when applying View->Fields selection by string resource ID.
+     * Used by p90.smali when applying View->Fields selection.
+     * Accepts either direct field bitmasks (0x1..0x4000 from Lm90.a / k90.smali)
+     * or string resource IDs (0x7f12....) for compatibility.
      */
-    public static int accumulateFieldBit(int mask, int fieldResId) {
-        switch (fieldResId) {
+    public static int accumulateFieldBit(int mask, int idOrBit) {
+        if (idOrBit > 0 && (idOrBit & ~MASK_ALL_KNOWN_FIELDS) == 0) {
+            return mask | idOrBit;
+        }
+        switch (idOrBit) {
             case 0x7f12080e: // thumbnail
                 return mask | BIT_THUMBNAIL;
             case 0x7f120242: // detail_size
