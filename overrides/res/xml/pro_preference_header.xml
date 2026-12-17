@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<preference-headers
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <header android:icon="@drawable/ic_menu_list" android:title="@string/cfg_list" android:fragment="com.mxtech.videoplayer.preference.ListPreferences$Fragment" />
+    <header android:icon="@drawable/ic_menu_play" android:title="@string/cfg_player" android:fragment="com.mxtech.videoplayer.preference.PlayerPreferences$Fragment" />
+    <header android:icon="@drawable/ic_menu_manage" android:title="@string/decoder" android:fragment="com.mxtech.videoplayer.preference.DecoderPreferences$Fragment" />
+    <header android:icon="@drawable/ic_menu_music" android:title="@string/audio" android:fragment="com.mxtech.videoplayer.preference.AudioPreferences$Fragment" />
+    <header android:icon="@drawable/ic_menu_subtitle" android:title="@string/subtitle" android:fragment="com.mxtech.videoplayer.preference.SubtitlePreferences$Fragment" />
+    <header android:icon="@drawable/ic_menu_general" android:title="@string/cfg_general" android:fragment="com.mxtech.videoplayer.preference.GeneralPreferences$Fragment" />
+    <header android:icon="@drawable/ic_menu_development" android:title="@string/mx_development" android:fragment="com.mxtech.videoplayer.preference.DevelopmentPreferences$Fragment" />
+    <header android:icon="@drawable/icon_menu_language" android:title="@string/app_languages" />
+    <header android:icon="@drawable/ic_menu_about" android:title="@string/cfg_info" android:fragment="com.ds.player.AboutPreferenceFragment" />
+</preference-headers>

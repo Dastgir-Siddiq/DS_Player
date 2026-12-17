@@ -1,0 +1,27 @@
+# Release / source binary archives (distribute via GitHub Releases, not Git objects)
+*.apk
+*.apk.idsig
+mx_aio.zip
+*.zip
+
+# Signing credentials and local keystores
+*.keystore
+*.jks
+*.pk8
+*.pem
+*.key
+
+# Build / decompile / compiler outputs
+build/
+out/
+dist/
+.gradle/
+*.class
+*.dex
+
+# Editor / OS temporary files
+.DS_Store
+*.swp
+*.swo
+*.tmp
+*~

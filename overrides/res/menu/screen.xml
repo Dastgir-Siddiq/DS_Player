@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@id/local_recommend_menu" android:visible="false" android:alphabeticShortcut="c" app:showAsAction="always" />
+    <item android:id="@id/clockBattery" app:actionViewClass="com.mxtech.videoplayer.widget.BatteryClockActionView" app:showAsAction="always|withText" />
+    <item android:id="@id/screen_route_menu" android:title="@string/media_route_menu_title" app:actionProviderClass="com.mxtech.cast.core.LocalPlayUIActionProvider" app:showAsAction="always" />
+    <item android:icon="@drawable/ic_video_playlist_white" android:id="@id/playlist" android:title="@string/add_to_playlist" android:alphabeticShortcut="s" app:showAsAction="always" />
+    <item android:id="@id/decoder" android:alphabeticShortcut="c" app:showAsAction="always" />
+    <item android:icon="@drawable/ic_chat_white_24dp" android:id="@id/caption" android:visible="false" android:title="@string/select_caption" android:alphabeticShortcut="s" app:showAsAction="always" />
+    <item android:icon="@drawable/ic_audiotrack_white_24dp" android:id="@id/audio" android:visible="false" android:title="@string/menu_audio_track" android:alphabeticShortcut="a" app:showAsAction="ifRoom" />
+    <item android:id="@id/play_menu_container" android:title="@string/play">
+        <menu>
+            <item android:id="@id/playback_speed" android:title="@string/speed" android:numericShortcut="1" />
+            <item android:id="@id/sticky" android:title="@string/sticky" android:alphabeticShortcut="b" android:checkable="true" />
+            <item android:id="@id/loop_one" android:title="@string/loop_one" android:alphabeticShortcut="l" android:checkable="true" />
+            <item android:id="@id/loop_all" android:title="@string/loop_all" android:alphabeticShortcut="j" android:checkable="true" />
+            <item android:id="@id/shuffle" android:title="@string/shuffle" android:alphabeticShortcut="f" android:checkable="true" />
+            <item android:id="@id/use_speedup_tricks" android:title="@string/use_speedup_tricks" android:checkable="true" />
+            <item android:id="@id/repeat_ab" android:title="@string/repeat_ab" android:numericShortcut="0" />
+            <item android:id="@id/open_url" android:title="@string/open_url" android:alphabeticShortcut="n" />
+        </menu>
+    </item>
+    <item android:id="@id/submenu_display" android:title="@string/tune_display">
+        <menu>
+            <item android:id="@id/shortcuts" android:title="@string/detail_group_shortcuts" android:checkable="true" />
+            <item android:id="@id/video" android:title="@string/detail_group_video" android:alphabeticShortcut="q" android:checkable="true" />
+            <item android:id="@id/rotation" android:title="@string/screen_rotation" android:alphabeticShortcut="r" android:checkable="true" />
+            <item android:id="@id/deinterlace" android:title="@string/menu_deinterlace">
+                <menu>
+                    <group android:checkableBehavior="single">
+                        <item android:id="@id/deinterlace_yadif" android:title="yadif" android:checkable="true" />
+                        <item android:id="@id/deinterlace_w3fdif" android:title="w3fdif" android:checkable="true" />
+                    </group>
+                </menu>
+            </item>
+            <item android:id="@id/zoom" android:title="@string/zoom" android:alphabeticShortcut="z" />
+            <item android:id="@id/aspect_ratio" android:title="@string/aspect_ratio" android:alphabeticShortcut="v" />
+            <item android:id="@id/chapter" android:title="@string/menu_chapter" />
+            <item android:id="@id/tune_display" android:title="@string/settings" />
+        </menu>
+    </item>
+    <item android:id="@id/audio_menu" android:title="@string/audio">
+        <menu>
+            <item android:id="@id/equalizer" android:title="@string/equalizer" />
+            <item android:id="@id/open_external_audio" android:title="@string/open" />
+            <item android:id="@id/audio_in_submenu" android:title="@string/menu_audio_track" android:alphabeticShortcut="a" />
+            <item android:id="@id/stereo_mode" android:title="@string/stereo_mode">
+                <menu>
+                    <group android:checkableBehavior="single">
+                        <group android:checkableBehavior="single">
+                            <item android:id="@id/stereo" android:title="@string/stereo" />
+                            <item android:id="@id/mono" android:title="@string/mono" />
+                            <item android:id="@id/reverse_stereo" android:title="@string/reverse_stereo" />
+                            <item android:id="@id/auto_reverse_stereo" android:title="@string/auto_reverse_stereo" />
+                        </group>
+                    </group>
+                </menu>
+            </item>
+            <item android:id="@id/av_sync" android:title="@string/av_sync" android:alphabeticShortcut="y" android:checkable="true" />
+            <item android:id="@id/audio_sync" android:title="@string/sync" />
+            <item android:id="@id/fix_broken_audio" android:title="@string/fix_broken_audio" android:alphabeticShortcut="f" android:checkable="true" />
+        </menu>
+    </item>
+    <item android:id="@id/subtitle_container" android:title="@string/subtitle">
+        <menu>
+            <item android:id="@id/open_subtitle" android:title="@string/open" android:alphabeticShortcut="o" />
+            <item android:title="@string/online_subtitles" app:showAsAction="never">
+                <menu>
+                    <group>
+                        <item android:id="@id/subtitle_search" android:title="@string/abc_searchview_description_search" android:alphabeticShortcut="u" />
+                        <item android:id="@id/subtitle_rate" android:title="@string/rate" />
+                        <item android:id="@id/subtitle_upload" android:title="@string/upload" />
+                    </group>
+                </menu>
+            </item>
+            <item android:id="@id/subtitle_sync" android:title="@string/sync" />
+            <item android:id="@id/subtitle_speed" android:title="@string/speed" />
+            <item android:id="@id/subtitle_panel" android:title="@string/panel" android:alphabeticShortcut="p" />
+            <item android:id="@id/subtitle_settings" android:title="@string/settings" />
+        </menu>
+    </item>
+    <item android:id="@id/submenu_tools" android:title="@string/tools">
+        <menu>
+            <item android:id="@id/share" android:title="@string/share" android:alphabeticShortcut="e" />
+            <item android:id="@id/delete" android:title="@string/menu_delete" android:alphabeticShortcut="d" />
+            <item android:id="@id/rename" android:title="@string/menu_rename" android:alphabeticShortcut="m" />
+            <item android:id="@id/lock" android:title="@string/lock" android:alphabeticShortcut="k" />
+            <item android:id="@id/sleep_timer" android:title="@string/sleep_timer" android:alphabeticShortcut="t" android:checkable="true" />
+            <item android:id="@id/detail_info" android:title="@string/menu_property" />
+            <item android:id="@id/preference" android:title="@string/settings" />
+        </menu>
+    </item>
+    <item android:id="@id/help" android:visible="false" android:title="@string/help" android:alphabeticShortcut="h">
+        <menu>
+            <item android:id="@id/whats_new" android:title="@string/whats_new" />
+            <item android:id="@id/features" android:title="@string/features" />
+            <item android:id="@id/faq" android:title="@string/faq" />
+            <item android:id="@id/checkVersion" android:title="@string/version_check" />
+            <item android:id="@id/send_bug_report" android:title="@string/error_report" />
+            <item android:id="@id/about" android:title="@string/cfg_info" />
+        </menu>
+    </item>
+    <item android:id="@id/quit" android:title="@string/quit" android:alphabeticShortcut="x" />
+</menu>

@@ -1,0 +1,2271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv=X-UA-Compatible content="IE=edge">
+  <title>DS File Transfer</title>
+  <style>
+    html {
+      font-size: 16px;
+      font-size: calc(125% + 6 * (100vh - 600px) / 600);
+      font-size: calc(20px + 6 * (100vh - 600px) / 600);
+      font-family: Muli, sans-serif;
+    }
+
+    * {
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: contain;
+    }
+
+    body {
+      background: #3c5af0;
+    }
+
+    .ehidden {
+      visibility: hidden;
+    }
+
+    .logo {
+      position: absolute;
+      top: -3.5rem;
+      height: 3rem;
+      width: 13.5rem;
+      background-image: url("data:image/png;base64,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");
+    }
+
+    .board {
+      position: absolute;
+      min-height: 600px;
+      min-width: 700px;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 13px;
+      width: 95vh;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 4rem;
+      bottom: 3rem;
+      box-shadow: 0 0 2.5rem 16px rgba(0, 0, 0, .05);
+    }
+
+    @media (orientation: portrait) {
+      .board {
+        width: 90vw;
+      }
+    }
+
+    .board::before {
+      content: "";
+      display: block;
+      position: absolute;
+      left: -0.714rem;
+      top: -0.714rem;
+      width: 100%;
+      height: 100%;
+      border-top: #000a3a 2px dashed;
+      border-left: #000a3a 2px dashed;
+      border-radius: 6px;
+      z-index: -1;
+    }
+
+    .nav {
+      z-index: 9;
+      position: relative;
+      background: #fff;
+      border-top-left-radius: 13px;
+      border-top-right-radius: 13px;
+      box-sizing: border-box;
+      padding: 1rem 1rem;
+      line-height: 1rem;
+      box-shadow:
+        0 5px 0.714rem 0 rgba(0, 0, 0, .15),
+        0 2px 0.1428rem 0 rgba(0, 0, 0, .05);
+    }
+
+    .nav-left {
+      color: #3c5af0;
+      font-weight: 600;
+      font-size: 0.65rem;
+      position: absolute;
+      left: 0.8rem;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .nav-center {
+      text-align: center;
+    }
+
+    .dot {
+      display: inline-block;
+      background-color: #43da86;
+      width: 0.43rem;
+      height: 0.43rem;
+      border-radius: 0.22rem;
+    }
+
+    .dot.loading {
+      vertical-align: middle;
+      width: 0.86rem;
+      height: 0.86rem;
+      background-color: #fff;
+      background-size: contain;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='none' fill-rule='evenodd' stroke='%233C5AF0' stroke-linecap='round' stroke-width='3' d='M4 12c0 4.418 3.582 8 8 8s8-3.582 8-8-3.582-8-8-8'%3E%3CanimateTransform attributeName='transform' type='rotate' from='0 12 12' to='360 12 12' dur='0.5s' repeatCount='indefinite'/%3E%3C/path%3E%3C/svg%3E%0A");
+    }
+
+    .nav-phone {
+      color: #333333;
+      font-size: 0.714rem;
+      font-weight: bolder;
+      margin: auto 0.214rem;
+    }
+
+    .banner {
+      position: absolute;
+      width: 100%;
+      text-align: center;
+      background-color: #43da86;
+      font-size: 0.7rem;
+      font-weight: bolder;
+      color: #333;
+      letter-spacing: 0.48px;
+      padding: 0.8rem 0 0.8rem;
+      line-height: 0.8rem;
+      overflow: hidden;
+      visibility: hidden;
+      background-size: 5rem;
+      background-position: right center;
+      background-image: url("data:image/svg+xml, %3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cpath d='M4 4H136V136H4z' opacity='.3' /%3E%3Cpath fill='%23FFF' fill-rule='nonzero' d='M69.978 23.436L58.343 35.07c-3.217 3.217-3.217 8.418 0 11.635 3.212 3.211 8.418 3.217 11.635 0l11.635-11.635c6.423-6.423 16.848-6.423 23.27 0 6.423 6.422 6.423 16.848 0 23.27L93.25 69.976c-3.218 3.217-3.218 8.418 0 11.635 3.217 3.217 8.418 3.217 11.635 0l11.635-11.635c12.85-12.85 12.85-33.69 0-46.54-12.851-12.851-33.69-12.851-46.54 0zm0 69.81l-11.635 11.635c-6.422 6.423-16.847 6.423-23.27 0-6.423-6.422-6.423-16.847 0-23.27l11.635-11.635c3.217-3.217 3.211-8.424 0-11.635-3.217-3.217-8.418-3.217-11.635 0L23.438 69.976c-12.851 12.851-12.851 33.69 0 46.54 12.85 12.852 33.69 12.852 46.54 0l11.635-11.635c3.218-3.217 3.218-8.418 0-11.635-3.217-3.217-8.418-3.217-11.635 0zM52.526 87.43c3.217 3.217 8.418 3.217 11.635 0l23.27-23.27c3.217-3.217 3.217-8.418 0-11.635-3.217-3.218-8.418-3.218-11.635 0l-23.27 23.27c-3.217 3.217-3.217 8.418 0 11.635z' /%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .dialog {
+      top: 3.1428rem;
+      bottom: 4rem;
+      box-sizing: border-box;
+      width: 100%;
+      overflow-y: auto;
+      position: absolute;
+      scroll-behavior: smooth;
+      text-align: center;
+    }
+
+    .dialog::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .dialog::-webkit-scrollbar-thumb {
+      background-color: #3c5af0;
+    }
+
+    .dialog-drag-text {
+      font-size: 0.7142rem;
+      line-height: 0.7142rem;
+      font-weight: 400;
+      color: #3c5af0;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: block;
+      padding: 1.0714rem;
+      border-radius: 0.2857rem;
+    }
+
+    .dialog-form {
+      position: absolute;
+      display: block;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-radius: 13px;
+      visibility: hidden;
+    }
+
+    .dialog-form.is-dragover {
+      background-color: rgba(0, 0, 0, .3);
+      /* border: 2px dashed #3c5af0; */
+      z-index: 15;
+    }
+
+    .dialog-form.is-dragover .dialog-drag-text {
+      background-color: #f3f3f3;
+    }
+
+    .dialog-input {
+      width: 0.1px;
+      height: 0.1px;
+      opacity: 0;
+      overflow: hidden;
+      position: absolute;
+      z-index: -1;
+    }
+
+    .tips {
+      display: inline-block;
+      margin: 0.1rem auto;
+      padding: 2px 0.6rem;
+      text-overflow: ellipsis;
+      font-size: .65rem;
+      background: rgba(0, 0, 0, 0.03);
+      color: rgba(51, 51, 51, .55);
+      border-radius: 8px;
+      max-width: 80%;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .phone-msg,
+    .pc-msg {
+      /* max-width: 800px; */
+      margin: 0 auto;
+    }
+
+    .phone-msg {
+      position: relative;
+      padding-left: 4.5714rem;
+    }
+
+    .phone-msg::before {
+      position: absolute;
+      display: block;
+      content: "";
+      left: 0.8rem;
+      width: 2.8rem;
+      height: 2.8rem;
+      background-position: center;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Ccircle cx='40' cy='40' r='40' fill='%233B58ED' /%3E%3Cg fill='%23FFF' fill-rule='nonzero'%3E%3Cpath d='M23.534 42.344H8.295c-4.565 0-8.29-3.726-8.29-8.29V8.34c0-4.565 3.725-8.29 8.29-8.29h15.24c4.564 0 8.29 3.725 8.29 8.29v25.712c0 4.565-3.726 8.291-8.29 8.291zM8.295 3.374c-2.719 0-4.934 2.215-4.934 4.934V34.02c0 2.718 2.215 4.934 4.934 4.934h15.24c2.718 0 4.934-2.216 4.934-4.934V8.34c0-2.719-2.216-4.934-4.935-4.934H8.295v-.034z' transform='translate(24 18.91)' /%3E%3Cpath d='M20.648 35.262h-9.466c-.94 0-1.679-.739-1.679-1.679 0-.94.739-1.678 1.679-1.678h9.5c.939 0 1.677.738 1.677 1.678s-.772 1.679-1.711 1.679z' transform='translate(24 18.91)' /%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .pc-msg {
+      position: relative;
+      padding-right: 4.5714rem;
+      /* margin-left: 264px; */
+    }
+
+    .pc-msg::before {
+      position: absolute;
+      display: block;
+      content: "";
+      width: 2.9rem;
+      height: 2.9rem;
+      right: 0.8rem;
+      border-radius: 1.4285rem;
+      background-color: #3b58ed;
+      background-position: center;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-image: url("data:image/svg+xml,%3C%3Fxml version='1.0' encoding='UTF-8'%3F%3E%3Csvg width='80px' height='80px' viewBox='0 0 80 80' version='1.1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'%3E%3Ctitle%3EOval%3C/title%3E%3Cg id='Page-1' stroke='none' stroke-width='1' fill='none' fill-rule='evenodd'%3E%3Cg id='Group-9' fill='%23FFFFFF'%3E%3Cpath d='M49.5,56 C50.3284271,56 51,56.6715729 51,57.5 C51,58.3284271 50.3284271,59 49.5,59 L30.5,59 C29.6715729,59 29,58.3284271 29,57.5 C29,56.6715729 29.6715729,56 30.5,56 L49.5,56 Z M59,49 C59,51.209139 57.209139,53 55,53 L25,53 C22.790861,53 21,51.209139 21,49 L21,27 C21,24.790861 22.790861,23 25,23 L55,23 C57.209139,23 59,24.790861 59,27 L59,49 Z M56,42.999 L24,42.999 L24,49 C24,49.5128358 24.3860402,49.9355072 24.8833789,49.9932723 L25,50 L55,50 C55.5522847,50 56,49.5522847 56,49 L56,49 L56,42.999 Z M40,44 C41.1045695,44 42,44.8954305 42,46 C42,47.1045695 41.1045695,48 40,48 C38.8954305,48 38,47.1045695 38,46 C38,44.8954305 38.8954305,44 40,44 Z M55,26 L25,26 C24.4477153,26 24,26.4477153 24,27 L24,27 L24,39.999 L56,39.999 L56,27 C56,26.4871642 55.6139598,26.0644928 55.1166211,26.0067277 L55,26 Z' id='Combined-Shape'%3E%3C/path%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .pc-msg .msg {
+      margin-left: auto;
+      margin-right: 0;
+    }
+
+    .msg {
+      text-align: left;
+      position: relative;
+      width: 16.07rem;
+      height: 3.928rem;
+      margin-top: 0.428rem;
+      margin-bottom: 0.428rem;
+      border-radius: 0.428rem;
+      box-shadow:
+        0 5px 15px 0 rgba(0, 0, 0, .05),
+        0 2px 4px 0 rgba(0, 0, 0, .04);
+    }
+
+    .msg-container {
+      position: relative;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 0.428rem;
+      background: #fff;
+    }
+
+    .msg-icon,
+    .msg-content,
+    .msg-status,
+    .msg-process,
+    .msg-process-now {
+      position: absolute;
+    }
+
+    .msg-content {
+      width: 9.214rem;
+      margin: 1.142rem 2.428rem 1.142rem 4.428rem;
+    }
+
+    .msg-icon {
+      overflow: hidden;
+      width: 3.428rem;
+      height: 2rem;
+      opacity: 70%;
+      margin: 1rem 0.428rem 1rem 0.571rem;
+    }
+
+    .msg-icon-img:not([src]) {
+      content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='64' height='64' viewBox='0 0 64 64'%3E%3Cdefs%3E%3Cpath id='a973zynd7a' d='M33.406 1.757l8.836 8.836C43.368 11.718 44 13.244 44 14.835V50c0 3.314-2.686 6-6 6H6c-3.314 0-6-2.686-6-6V6c0-3.314 2.686-6 6-6h23.164c1.591 0 3.117.632 4.242 1.757z'/%3E%3C/defs%3E%3Cg fill='none' fill-rule='evenodd' transform='translate(10 4)'%3E%3Cmask id='n3w8arjr1b' fill='%23fff'%3E%3Cuse xlink:href='%23a973zynd7a'/%3E%3C/mask%3E%3Cuse fill='%23E0E4E8' xlink:href='%23a973zynd7a'/%3E%3Cpath fill='%23C9CFD7' d='M29 -6H49V14H29z' mask='url(%23n3w8arjr1b)'/%3E%3C/g%3E%3C/svg%3E%0A");
+    }
+
+    .msg-icon-img {
+      display: block;
+      height: 100%;
+      margin: 0 auto;
+    }
+
+    .msg-icon-img.zipped-folder {
+      content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cdefs%3E%3Cfilter id='h33btweqya'%3E%3CfeColorMatrix in='SourceGraphic' values='0 0 0 0 0.878431 0 0 0 0 0.894118 0 0 0 0 0.909804 0 0 0 1.000000 0'/%3E%3C/filter%3E%3C/defs%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg filter='url(%23h33btweqya)'%3E%3Cpath fill='%23C3CEFD' d='M56.245 15.474h-22.38c-1.717 0-4.215-1.024-5.345-2.19l-1.615-1.676c-1.566-1.614-4.653-2.88-7.028-2.88H7.755c-2.672 0-4.846 1.966-4.846 4.384v37.776c0 2.418 2.175 4.385 4.846 4.385h48.49c2.673 0 4.846-1.968 4.846-4.385v-31.03c0-2.416-2.174-4.384-4.846-4.384z'/%3E%3C/g%3E%3Cpath fill='%23FFF' d='M47 39.727v-3.954h-4v-3.955h4v-3.954h-4v-3.955h4v-3.954h-4V16h4v3.955h4v3.954h-4v3.955h4v3.954h-4v3.955h4V45h-8v-5.273h4z'/%3E%3C/g%3E%3C/svg%3E%0A");
+    }
+
+    .msg-name {
+      height: 0.714rem;
+      line-height: 0.714rem;
+      font-size: 0.6428rem;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      font-weight: 700;
+      color: #35344c;
+    }
+
+    .msg-size {
+      margin-top: 0.214rem;
+      font-size: 0.4285rem;
+      color: #96a2ba;
+    }
+
+    .msg.cancel {
+      opacity: 0.7;
+    }
+
+    .msg.cancel::before {
+      content: "Canceled";
+      position: absolute;
+      top: 50%;
+      font-size: 0.64rem;
+      transform: translate(-3.2rem, -50%);
+      color: rgba(51, 51, 51, 0.5);
+    }
+
+    .phone-msg .msg.cancel::before {
+      right: 0;
+      transform: translate(3.642rem, -50%);
+    }
+
+    .msg-content.err .msg-name,
+    .msg-content.err .msg-size {
+      color: #f2405d;
+    }
+
+    .msg-status.ing {
+      cursor: pointer;
+      height: 3.928rem;
+      width: 2.428rem;
+      right: 0;
+      background-size: 65%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='36' height='36' viewBox='0 0 36 36'%3E%3Cdefs%3E%3Cfilter id='6v1jkn8vya'%3E%3CfeColorMatrix in='SourceGraphic' values='0 0 0 0 0.854902 0 0 0 0 0.866667 0 0 0 0 0.894118 0 0 0 1.000000 0'/%3E%3C/filter%3E%3Cpath id='f9c4oweucb' d='M15 4.5C9.194 4.5 4.5 9.194 4.5 15S9.194 25.5 15 25.5 25.5 20.806 25.5 15 20.806 4.5 15 4.5zm4.515 15.015c-.41.41-1.071.41-1.48 0L15 16.48l-3.034 3.035c-.41.41-1.071.41-1.481 0-.197-.196-.307-.463-.307-.74 0-.278.11-.544.307-.74L13.52 15l-3.035-3.034c-.197-.197-.307-.463-.307-.74 0-.278.11-.545.307-.741.41-.41 1.071-.41 1.48 0L15 13.52l3.035-3.035c.409-.41 1.07-.41 1.48 0 .41.41.41 1.071 0 1.48L16.48 15l3.035 3.035c.399.398.399 1.07 0 1.48z'/%3E%3C/defs%3E%3Cg fill='none' fill-rule='evenodd' filter='url(%236v1jkn8vya)' transform='translate(-16 -37)'%3E%3Cg transform='translate(19 40)'%3E%3Cuse fill='%23AEB5CC' fill-rule='nonzero' xlink:href='%23f9c4oweucb'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E%0A");
+    }
+
+    .msg-status.ing:hover {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='36' height='36' viewBox='0 0 36 36'%3E%3Cdefs%3E%3Cfilter id='qvxwy5r59a'%3E%3CfeColorMatrix in='SourceGraphic' values='0 0 0 0 0.521569 0 0 0 0 0.572549 0 0 0 0 0.611765 0 0 0 1.000000 0'/%3E%3C/filter%3E%3Cpath id='tdl19e9t5b' d='M15 4.5C9.194 4.5 4.5 9.194 4.5 15S9.194 25.5 15 25.5 25.5 20.806 25.5 15 20.806 4.5 15 4.5zm4.515 15.015c-.41.41-1.071.41-1.48 0L15 16.48l-3.034 3.035c-.41.41-1.071.41-1.481 0-.197-.196-.307-.463-.307-.74 0-.278.11-.544.307-.74L13.52 15l-3.035-3.034c-.197-.197-.307-.463-.307-.74 0-.278.11-.545.307-.741.41-.41 1.071-.41 1.48 0L15 13.52l3.035-3.035c.409-.41 1.07-.41 1.48 0 .41.41.41 1.071 0 1.48L16.48 15l3.035 3.035c.399.398.399 1.07 0 1.48z'/%3E%3C/defs%3E%3Cg fill='none' fill-rule='evenodd' filter='url(%23qvxwy5r59a)' transform='translate(-16 -37)'%3E%3Cg transform='translate(19 40)'%3E%3Cuse fill='%23AEB5CC' fill-rule='nonzero' xlink:href='%23tdl19e9t5b'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E%0A");
+    }
+
+    .msg-status.ing:active {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='36' height='36' viewBox='0 0 36 36'%3E%3Cdefs%3E%3Cfilter id='e9gi5gfpma'%3E%3CfeColorMatrix in='SourceGraphic' values='0 0 0 0 0.349551 0 0 0 0 0.383718 0 0 0 0 0.410000 0 0 0 1.000000 0'/%3E%3C/filter%3E%3Cpath id='1up92u7xgb' d='M15 4.5C9.194 4.5 4.5 9.194 4.5 15S9.194 25.5 15 25.5 25.5 20.806 25.5 15 20.806 4.5 15 4.5zm4.515 15.015c-.41.41-1.071.41-1.48 0L15 16.48l-3.034 3.035c-.41.41-1.071.41-1.481 0-.197-.196-.307-.463-.307-.74 0-.278.11-.544.307-.74L13.52 15l-3.035-3.034c-.197-.197-.307-.463-.307-.74 0-.278.11-.545.307-.741.41-.41 1.071-.41 1.48 0L15 13.52l3.035-3.035c.409-.41 1.07-.41 1.48 0 .41.41.41 1.071 0 1.48L16.48 15l3.035 3.035c.399.398.399 1.07 0 1.48z'/%3E%3C/defs%3E%3Cg fill='none' fill-rule='evenodd' filter='url(%23e9gi5gfpma)' transform='translate(-16 -37)'%3E%3Cg transform='translate(19 40)'%3E%3Cuse fill='%23AEB5CC' fill-rule='nonzero' xlink:href='%231up92u7xgb'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E%0A");
+    }
+
+    .msg-status.err,
+    .msg-status.done {
+      width: 22px;
+      height: 22px;
+      right: 0.7857rem;
+      top: 1.5357rem;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Ccircle cx='12' cy='12' r='11' stroke='%23F2405D' stroke-width='2'/%3E%3Crect width='1.4' height='7' x='11' y='7' fill='%23F2405D' rx='.7'/%3E%3Crect width='1.4' height='1.4' x='11' y='15' fill='%23F2405D' rx='.7'/%3E%3C/g%3E%3C/svg%3E%0A");
+    }
+
+    .msg-status.done {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Ccircle cx='12' cy='12' r='11' stroke='%233C5AF0' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='12'/%3E%3Cpath fill='%233C5AF0' fill-rule='nonzero' d='M10.398 13.937l-1.736-1.735c-.093-.093-.22-.146-.352-.146-.132 0-.26.053-.353.146-.194.195-.194.51 0 .705l2.09 2.09c.195.195.51.195.705 0l5.29-5.29c.195-.195.195-.51 0-.705-.093-.093-.22-.146-.352-.146-.132 0-.26.053-.352.146l-4.94 4.935z'/%3E%3C/g%3E%3C/svg%3E%0A");
+    }
+
+    .msg.err .msg-name,
+    .msg.err .msg-size {
+      color: #f2405d;
+    }
+
+    .msg-process,
+    .msg-process-now {
+      width: 100%;
+      height: 0.1428rem;
+      bottom: 0;
+      background-color: rgba(59, 88, 237, 0.1);
+    }
+
+    .msg-process-now {
+      width: 0;
+      background-color: rgb(59, 88, 237);
+    }
+
+    .bottom-banner {
+      position: absolute;
+      bottom: 4rem;
+      width: 100%;
+      background-color: #f03c58;
+      padding: 0.607rem 0 0.821rem 1rem;
+      box-sizing: border-box;
+      text-align: left;
+      font-size: 0.65rem;
+      color: #fff;
+      font-weight: 600;
+      box-shadow:
+        0 5px 0.5357rem 0 rgba(0, 0, 0, .05),
+        0 2px 4px 0 rgba(0, 0, 0, .04);
+      background-position: right center;
+      background-size: 5rem;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cpath d='M23 23H137V137H23z' opacity='.3'/%3E%3Cpath fill='%23FFF' fill-rule='nonzero' d='M84.737 33.864l-12.332 7.12c-3.41 1.968-4.575 6.316-2.606 9.725 1.965 3.404 6.316 4.575 9.726 2.607l12.332-7.12c6.807-3.93 15.521-1.595 19.451 5.212 3.93 6.807 1.595 15.521-5.212 19.451l-12.332 7.12c-3.41 1.969-4.574 6.316-2.606 9.726 1.969 3.41 6.316 4.574 9.726 2.606l12.332-7.12c13.62-7.864 18.288-25.283 10.424-38.903C115.776 30.668 98.357 26 84.737 33.864zm-27.613-8.4c3.112-.833 6.311 1.013 7.145 4.125l2.09 7.802c.834 3.112-1.013 6.31-4.125 7.144-3.111.834-6.31-1.012-7.144-4.124L53 32.609c-.834-3.112 1.013-6.31 4.124-7.144zm-15.997 24.2c.779-3.127 3.945-5.03 7.07-4.25l4.355 1.086c3.126.78 5.028 3.945 4.249 7.071-.78 3.126-3.946 5.028-7.072 4.249l-4.354-1.086c-3.126-.779-5.028-3.945-4.248-7.07zM79.404 99.54L69.336 109.61c-5.558 5.558-14.58 5.558-20.138 0-5.558-5.558-5.558-14.58 0-20.138l10.069-10.069c2.784-2.784 2.779-7.29 0-10.068-2.784-2.784-7.285-2.784-10.07 0L39.13 79.402c-11.121 11.121-11.121 29.155 0 40.276 11.121 11.12 29.154 11.12 40.275 0l10.07-10.069c2.783-2.784 2.783-7.285 0-10.069-2.785-2.784-7.286-2.784-10.07 0z'/%3E%3C/g%3E%3C/svg%3E%0A");
+    }
+
+    .bottom-banner-text {
+      font-weight: bolder;
+      color: #333;
+      text-align: center;
+      vertical-align: middle;
+      margin-right: 0.4rem;
+    }
+
+    .bottom-banner-btn {
+      width: 5.035rem;
+      height: 1.57rem;
+      font-size: 0.571rem;
+      border-radius: 31px;
+      font-weight: bolder;
+      background-color: #fff;
+      color: #f03c58;
+      padding: 0.428rem 0.6428rem;
+      vertical-align: middle;
+    }
+
+    .bottom-banner-btn:hover {
+      color: #fb8eab;
+    }
+
+    .footer {
+      box-sizing: border-box;
+      position: absolute;
+      bottom: 0;
+      padding: 0.8rem;
+      height: 4rem;
+      width: 100%;
+      font-weight: bolder;
+      font-size: 0.75rem;
+    }
+
+    .board-shadow {
+      visibility: hidden;
+      position: absolute;
+      z-index: 10;
+      border-radius: 13px;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      background-color: rgba(0, 0, 0, .5);
+    }
+
+    .bs-dig {
+      width: 15.928rem;
+      height: 7.928rem;
+      border-radius: 0.571rem;
+      background-color: #fff;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 0.714rem;
+      line-height: 1.0714rem;
+      color: #333;
+      font-weight: 500;
+      padding: 1.4rem 1.4rem 1rem 1.4rem;
+      box-sizing: border-box;
+    }
+
+    .bs-btns {
+      text-align: right;
+      margin-top: 1.4285rem;
+    }
+
+    .bs-btn {
+      padding: 0.571rem 0.857rem;
+      font-size: 0.571rem;
+      font-weight: 700;
+      border-radius: 4px;
+      margin-left: 0.857rem;
+      cursor: pointer;
+    }
+
+    .bs-btn.cancel {
+      color: #3c5af0;
+      background-color: #f0f2fe;
+    }
+
+    .bs-btn.cancel:hover {
+      background-color: #f6f7ff;
+    }
+
+    .bs-btn.cancel:active {
+      background-color: #dee2ff;
+    }
+
+    .bs-btn.confirm {
+      color: #fff;
+      background-color: #3c5af0;
+    }
+
+    .bs-btn.confirm:hover {
+      background-color: #637bf3;
+    }
+
+    .bs-btn.confirm:active {
+      background-color: #3048c0;
+    }
+
+    .connect {
+      position: relative;
+      width: 2.285rem;
+      height: 2.285rem;
+      border-radius: 1.15rem;
+      background: #ff1a53;
+      display: none;
+    }
+
+    .connect.re {
+      background: #43da86;
+    }
+
+    .connect-svg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .connect:hover {
+      background: #fb8eab;
+    }
+
+    .connect:active {
+      background: #cc1442;
+    }
+
+    .connect.re:hover {
+      background: #68e19e;
+    }
+
+    .connect.re:active {
+      background: #35ae6b;
+    }
+
+    .disconnect {
+      color: #f03c58;
+      line-height: 2.2857rem;
+      left: 3.0714rem;
+    }
+
+    .connect:hover .disconnect {
+      color: #fb8eab;
+    }
+
+    .connect:active .disconnect {
+      color: #cc1442;
+    }
+
+    .disconnect.reconnect {
+      color: #43da86;
+      line-height: 2.2857rem;
+      left: 3.071rem;
+    }
+
+    .connect:hover .disconnect.reconnect {
+      color: #68e19e;
+    }
+
+    .connect:active .disconnect.reconnect {
+      color: #35ae6b;
+    }
+
+    .send {
+      right: 1rem;
+      color: rgba(51, 51, 51, .3);
+    }
+
+    .send-btn {
+      padding: 1.9368vh 3.5868vh;
+      color: #fff;
+      background: #3c5af0;
+      line-height: 1.857vh;
+      border-radius: 4px;
+      margin-left: 1.714vh;
+      border: none;
+      font-size: 1.5vh;
+      font-weight: 600;
+    }
+
+    .send-btn:hover {
+      background-color: #637bf3;
+    }
+
+    .send-btn:active {
+      background-color: #3048c0;
+    }
+
+    .send-btn:disabled {
+      background-color: #dadde4;
+    }
+
+    .send-btn.enable,
+    .bottom-banner-btn,
+    .connect,
+    .disconnect {
+      cursor: pointer;
+    }
+
+    .connect,
+    .disconnect,
+    .send {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .send-sub-btns {
+      display: none;
+      position: absolute;
+      overflow: hidden;
+      right: -4px;
+      bottom: -4px;
+      padding: 0.72rem 0;
+      color: #333;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 
+        0 6px 40px 0 rgba(0, 0, 0, .2),
+        0 2px 4px 0 rgba(0, 0, 0, .08);
+    }
+
+    .send-sbtn {
+      padding: 0.25rem 0.86rem;
+      cursor: pointer;
+      font-size: 0.72rem;
+    }
+
+    .send-sbtn:last-child {
+      margin-top: 0.29rem;
+    }
+
+    .send-sbtn:hover {
+      background-color: #f6f7ff;
+    }
+
+    .send-s-text {
+      margin-left: 0.57rem;
+      vertical-align: middle;
+    }
+
+    .top-right {
+      position: absolute;
+      width: 5.8rem;
+      top: -4rem;
+      right: -1.428rem;
+      z-index: 99;
+    }
+
+    .bottom-left {
+      position: absolute;
+      width: 4.28rem;
+      left: -3rem;
+      bottom: -3rem;
+      z-index: 99;
+    }
+
+    .karo-bottom-svg {
+      width: 100%;
+      position: fixed;
+      bottom: -2.13rem;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 5rem;
+      right: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <div>
+    <div class="board" id="board">
+      <div class="logo"></div>
+      <div class="nav">
+        <div class="nav-left">
+          <svg style="vertical-align: middle;" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+            viewBox="0 0 24 24">
+            <g fill="none" fill-rule="evenodd">
+              <path fill="#3553FF" fill-rule="nonzero" stroke="#314FFF" stroke-width="1.5"
+                d="M21.676 10.222c.005.143.007.287.007.432 0 2.935-1.048 5.458-3.13 7.534-2.084 2.075-4.617 3.12-7.564 3.12-2.95 0-5.484-1.045-7.565-3.12-1.05-1.045-1.838-2.205-2.362-3.477-.131-.317.021-.68.34-.81s.683.021.814.339c.46 1.116 1.155 2.138 2.09 3.07 1.848 1.842 4.064 2.756 6.683 2.756 2.616 0 4.832-.914 6.682-2.757 1.848-1.842 2.764-4.049 2.764-6.655 0-.13-.002-.26-.006-.387-.013-.343.256-.63.6-.643.345-.012.634.256.647.598zM10.989 0c2.947 0 5.48 1.045 7.565 3.12.943.941 1.675 1.974 2.194 3.1l.069.156c.135.316-.013.68-.33.815-.312.132-.67-.008-.81-.312l-.008-.017-.056-.124c-.455-.989-1.102-1.9-1.942-2.739-1.85-1.842-4.066-2.756-6.682-2.756-2.62 0-4.835.914-6.683 2.756-1.832 1.825-2.75 4.007-2.768 6.58-.002.342-.284.619-.628.616-.345-.002-.622-.282-.62-.626.02-2.899 1.07-5.393 3.133-7.448C5.505 1.045 8.04 0 10.99 0z"
+                transform="translate(1 1)" />
+              <path fill="#3553FF" fill-rule="nonzero" stroke="#314FFF" stroke-width="1.5"
+                d="M1.839 13.887c.32.108.495.45.397.77l-.006.017-1.015 2.992c-.11.325-.464.5-.79.39-.321-.108-.496-.45-.398-.77l.006-.018 1.015-2.991c.11-.325.464-.5.79-.39zM21.465 3.023c.32.108.495.45.397.77l-.006.017-1.022 3.008c-.11.325-.465.5-.791.39-.32-.108-.495-.45-.397-.77l.006-.018 1.022-3.008c.11-.325.465-.5.79-.39z"
+                transform="translate(1 1)" />
+              <path fill="#3C5AF0"
+                d="M16.571 10.759l-8.096 4.685c-.123.071-.282.03-.353-.095-.023-.039-.035-.084-.035-.13V5.85c0-.143.116-.259.259-.259.045 0 .09.012.13.035l8.095 4.685c.124.071.166.23.095.354-.023.039-.056.071-.095.094z"
+                transform="translate(1 1)" />
+            </g>
+          </svg>
+          Share Files Between Phone/PC
+        </div>
+        <div class="nav-center" id="nav">
+          <span class="dot loading" id="dot"></span>
+          <span id="navPhoneName" class="nav-phone">Phone</span>
+          <span id="navConnect" style="color: #aeb5cc; font-size: 14px">Connecting...</span>
+        </div>
+      </div>
+      <div class="banner" id="bannerConnected">
+        You're connected to "<span id="bannerPhoneName">Phone</span>", start sharing now.
+      </div>
+      <div class="dialog" id="dialog"></div>
+      <div class="bottom-banner" id="bannerDisc" style="display: none;">
+        <span class="bottom-banner-text">This PC is not connected with your phone, please check your network: </span>
+        <!-- <span class="bottom-banner-btn">RECONNECT</span> -->
+        <div style="display: inline-block;">
+          <svg style="vertical-align: middle;" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+            viewBox="0 0 24 24">
+            <defs>
+              <filter id="7thp20q7ga">
+                <feColorMatrix in="SourceGraphic"
+                  values="0 0 0 0 1.000000 0 0 0 0 1.000000 0 0 0 0 1.000000 0 0 0 1.000000 0" />
+              </filter>
+              <filter id="kgh4fwmw4b">
+                <feColorMatrix in="SourceGraphic"
+                  values="0 0 0 0 0.200000 0 0 0 0 0.200000 0 0 0 0 0.200000 0 0 0 1.000000 0" />
+              </filter>
+            </defs>
+            <g fill="none" fill-rule="evenodd" filter="url(#7thp20q7ga)" transform="translate(-720 -2)">
+              <g filter="url(#kgh4fwmw4b)" transform="translate(720)">
+                <g>
+                  <path d="M0 0H24V24H0z" transform="translate(0 2)" />
+                  <path fill="#3C5AF0" fill-rule="nonzero"
+                    d="M2.057 10.04c.51.51 1.32.56 1.87.1 4.67-3.84 11.45-3.84 16.13-.01.56.46 1.38.42 1.89-.09.59-.59.55-1.57-.1-2.1-5.71-4.67-13.97-4.67-19.69 0-.65.52-.7 1.5-.1 2.1zm7.76 7.76l1.47 1.47c.39.39 1.02.39 1.41 0l1.47-1.47c.47-.47.37-1.28-.23-1.59-1.22-.63-2.68-.63-3.91 0-.57.31-.68 1.12-.21 1.59zm-3.73-3.73c.49.49 1.26.54 1.83.13 2.44-1.73 5.72-1.73 8.16 0 .57.4 1.34.36 1.83-.13l.01-.01c.6-.6.56-1.62-.13-2.11-3.44-2.49-8.13-2.49-11.58 0-.69.5-.73 1.51-.12 2.12z"
+                    transform="translate(0 2)" />
+                </g>
+              </g>
+            </g>
+          </svg>
+          <span class="" id="hotspotName"></span>
+        </div>
+      </div>
+      <form class="dialog-form" id="dialogForm" enctype="multipart/form-data" hidden>
+        <input type="file" class="dialog-input" id="input_file" onchange="onSelectFiles(event)" multiple >
+        <input type="file" class="dialog-input" id="input_folder" onchange="onSelectFolder(event)" webkitdirectory directory mozdirectory odirectory msdirectory multiple>
+        <span class="dialog-drag-text">Drag files here to send</span>
+      </form>
+      <div class="loading dialog-form is-dragover" id="loading">
+        <span class="dialog-drag-text">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+            <path fill="none" fill-rule="evenodd" stroke="#3C5AF0" stroke-linecap="round" stroke-width="3" d="M4 12c0 4.418 3.582 8 8 8s8-3.582 8-8-3.582-8-8-8">
+              <animateTransform attributeName='transform' type='rotate' from='0 12 12' to='360 12 12' dur='0.5s' repeatCount='indefinite'/>
+            </path>
+          </svg>
+        </span>
+      </div>
+      <div class="footer">
+        <div class="connect" id="swDiso" onclick="document.getElementById('boardShadow').style.visibility = 'visible';">
+          <svg class="connect-svg" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+            <g fill="none" fill-rule="evenodd">
+              <path d="M0 0H32V32H0z" />
+              <path fill="#FFF" fill-rule="nonzero"
+                d="M9.97 7.026c.474-.344 1.094-.397 1.618-.14.524.258.87.786.904 1.38.034.594-.25 1.16-.741 1.478-2.927 2.002-4.23 5.727-3.207 9.173 1.021 3.447 4.126 5.805 7.648 5.809 3.521.003 6.63-2.349 7.659-5.794 1.028-3.444-.267-7.171-3.19-9.18-.711-.513-.891-1.513-.405-2.25.486-.739 1.46-.945 2.191-.464 3.098 2.127 4.955 5.692 4.953 9.507C27.4 22.872 22.386 28 16.2 28 10.014 28 5 22.872 5 16.545c0-3.866 1.888-7.407 4.97-9.519zM16.2 4c.824 0 1.513.64 1.593 1.48l.007.156v7.637c0 .873-.67 1.591-1.523 1.633-.853.042-1.587-.607-1.67-1.476l-.007-.157V5.636c0-.903.716-1.636 1.6-1.636z" />
+            </g>
+          </svg>
+          <span class="disconnect">
+            Disconnect
+          </span>
+        </div>
+        <div class="connect re" id="swReco" onclick="location.reload();">
+          <svg class="connect-svg" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+            <g fill="none" fill-rule="evenodd">
+              <path d="M0 0H32V32H0z" />
+              <path fill="#FFF" fill-rule="nonzero"
+                d="M9.97 7.026c.474-.344 1.094-.397 1.618-.14.524.258.87.786.904 1.38.034.594-.25 1.16-.741 1.478-2.927 2.002-4.23 5.727-3.207 9.173 1.021 3.447 4.126 5.805 7.648 5.809 3.521.003 6.63-2.349 7.659-5.794 1.028-3.444-.267-7.171-3.19-9.18-.711-.513-.891-1.513-.405-2.25.486-.739 1.46-.945 2.191-.464 3.098 2.127 4.955 5.692 4.953 9.507C27.4 22.872 22.386 28 16.2 28 10.014 28 5 22.872 5 16.545c0-3.866 1.888-7.407 4.97-9.519zM16.2 4c.824 0 1.513.64 1.593 1.48l.007.156v7.637c0 .873-.67 1.591-1.523 1.633-.853.042-1.587-.607-1.67-1.476l-.007-.157V5.636c0-.903.716-1.636 1.6-1.636z" />
+            </g>
+          </svg>
+          <span class="disconnect reconnect">
+            Reconnect
+          </span>
+        </div>
+        <div class="send">
+          <span>Drag files to send</span>
+          <button class="send-btn" id="btnSend" onclick="handleClickSend('send_btn')" disabled>SEND</button>
+          <div class="send-sub-btns" id="btnSendSub">
+            <div class="send-sbtn" id="btnSendFile" onclick="handleClickSend('input_file')" disabled>
+              <svg style="vertical-align: middle; display: inline-block;" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30">
+                <g fill="#333">
+                  <path d="M14 2.743v4.075h4.184L14 2.743zm4.667 6.348H14c-.619 0-1.212-.24-1.65-.666-.438-.426-.683-1.004-.683-1.607V2.273H2.333v20.454h16.334V9.091zM2.333 0h12.15L21 6.348v16.38C21 23.981 19.955 25 18.667 25H2.333c-.619 0-1.212-.24-1.65-.666C.246 23.908 0 23.33 0 22.727V2.273C0 1.018 1.045 0 2.333 0z" transform="translate(5 2)"/>
+                  <path d="M9.82 11.076c.084-.087.219-.1.32-.034l.04.034 3.77 3.766c.05.05.064.124.036.187-.027.064-.09.106-.16.105h-2.292l-.092.092v3.355c0 .231-.188.418-.419.419H8.976c-.231 0-.418-.188-.419-.42v-3.354l-.092-.092H6.173c-.07 0-.132-.04-.16-.105-.026-.064-.012-.138.036-.187l3.77-3.766z" transform="translate(5 2)"/>
+                </g>
+              </svg>
+              <span class="send-s-text">Send Files</span>
+            </div>
+            <div class="send-sbtn" id="btnSendFolder" onclick="handleClickSend('input_folder')" disabled>
+              <svg style="vertical-align: middle; display: inline-block;" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30">
+                <g fill="#333">
+                  <path d="M20.728 3.15h-9.273L9.601.42C9.382.21 9.055 0 8.728 0H3.273C1.418 0 0 1.365 0 3.15v14.7C0 19.635 1.418 21 3.273 21h17.454C22.582 21 24 19.635 24 17.85V6.3c0-1.785-1.418-3.15-3.273-3.15h.001zm1.09 14.7c0 .63-.435 1.05-1.09 1.05H3.274c-.655 0-1.091-.42-1.091-1.05V3.15c0-.63.436-1.05 1.09-1.05h4.91l1.855 2.73c.218.21.545.42.873.42h9.818c.654 0 1.09.42 1.09 1.05v11.55z" transform="translate(3 4)"/>
+                  <path d="M11.82 8.076c.084-.087.219-.1.32-.034l.04.034 3.77 3.766c.05.05.064.124.036.187-.027.064-.09.106-.16.105h-2.292l-.092.092v3.355c0 .231-.188.418-.419.419h-2.047c-.231 0-.418-.188-.419-.42v-3.354l-.092-.092H8.173c-.07 0-.132-.04-.16-.105-.026-.064-.012-.138.036-.187l3.77-3.766z" transform="translate(3 4)"/>
+                </g>
+              </svg>
+              <span class="send-s-text">Send Folder</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="board-shadow" id="boardShadow">
+        <div class="bs-dig">
+          <div>Are you sure you want to disconnect this PC with your Phone? </div>
+          <div class="bs-btns" onclick="document.getElementById('boardShadow').style.visibility = 'hidden';">
+            <span class="bs-btn cancel">CANCEL</span>
+            <span class="bs-btn confirm" onclick="handleClickDisconnect()">CONFIRM</span>
+          </div>
+        </div>
+      </div>
+      <div class="top-right">
+        <svg xmlns="http://www.w3.org/2000/svg" style="width: 100%;" xmlns:xlink="http://www.w3.org/1999/xlink"
+          width="163" height="172" viewBox="0 0 163 172">
+          <defs>
+            <path id="bekoggnj8a" d="M0 0.197L162.919 0.197 162.919 171.993 0 171.993z" />
+            <path id="kcex7jlv2c"
+              d="M106.43.197C87.106.23 58.243 13.96 39.313 29.577 17.592 47.497 5.198 72.718.752 105.18c-4.292 31.35 9.807 51.77 41.57 60.933 34.134 9.846 46.58 7.72 63.012-9.368 19.45-20.226 18.034-3.672 45.928-34.682 19.388-21.554 10.383-41.844 2.957-57.839-3.496-7.53-5.86-15.505-7.416-23.67-3.976-20.878-16.937-35.319-32.517-39.442-2.332-.618-4.924-.91-7.719-.915" />
+            <path id="85b0o225we"
+              d="M106.43.197C87.106.23 58.243 13.96 39.313 29.577 17.592 47.497 5.198 72.718.752 105.18c-4.292 31.35 9.807 51.77 41.57 60.933 34.134 9.846 46.58 7.72 63.012-9.368 19.45-20.226 18.034-3.672 45.928-34.682 19.388-21.554 10.383-41.844 2.957-57.839-3.496-7.53-5.86-15.505-7.416-23.67-3.976-20.878-16.937-35.319-32.517-39.442-2.332-.618-4.924-.91-7.719-.915" />
+            <path id="4v89eny7pg"
+              d="M106.43.197C87.106.23 58.243 13.96 39.313 29.577 17.592 47.497 5.198 72.718.752 105.18c-4.292 31.35 9.807 51.77 41.57 60.933 34.134 9.846 46.58 7.72 63.012-9.368 19.45-20.226 18.034-3.672 45.928-34.682 19.388-21.554 10.383-41.844 2.957-57.839-3.496-7.53-5.86-15.505-7.416-23.67-3.976-20.878-16.937-35.319-32.517-39.442-2.332-.618-4.924-.91-7.719-.915" />
+            <path id="f26yh3nczi"
+              d="M106.43.197C87.106.23 58.243 13.96 39.313 29.577 17.592 47.497 5.198 72.718.752 105.18c-4.292 31.35 9.807 51.77 41.57 60.933 34.134 9.846 46.58 7.72 63.012-9.368 19.45-20.226 18.034-3.672 45.928-34.682 19.388-21.554 10.383-41.844 2.957-57.839-3.496-7.53-5.86-15.505-7.416-23.67-3.976-20.878-16.937-35.319-32.517-39.442-2.332-.618-4.924-.91-7.719-.915" />
+            <path id="pwy1xd8f3k"
+              d="M106.43.197C87.106.23 58.243 13.96 39.313 29.577 17.592 47.497 5.198 72.718.752 105.18c-4.292 31.35 9.807 51.77 41.57 60.933 34.134 9.846 46.58 7.72 63.012-9.368 19.45-20.226 18.034-3.672 45.928-34.682 19.388-21.554 10.383-41.844 2.957-57.839-3.496-7.53-5.86-15.505-7.416-23.67-3.976-20.878-16.937-35.319-32.517-39.442-2.332-.618-4.924-.91-7.719-.915h-.136z" />
+            <path id="hjvugb7u8m"
+              d="M106.43.197C87.106.23 58.243 13.96 39.313 29.577 17.592 47.497 5.198 72.718.752 105.18c-4.292 31.35 9.807 51.77 41.57 60.933 34.134 9.846 46.58 7.72 63.012-9.368 19.45-20.226 18.034-3.672 45.928-34.682 19.388-21.554 10.383-41.844 2.957-57.839-3.496-7.53-5.86-15.505-7.416-23.67-3.976-20.878-16.937-35.319-32.517-39.442-2.332-.618-4.924-.91-7.719-.915" />
+          </defs>
+          <g fill="none" fill-rule="evenodd">
+            <mask id="u3ybe3akwb" fill="#fff">
+              <use xlink:href="#bekoggnj8a" />
+            </mask>
+            <path fill="#49C9E6"
+              d="M146.803 40.555c1.555 8.164 3.92 16.139 7.416 23.67 7.426 15.993 16.431 36.285-2.957 57.838-27.894 31.01-26.478 14.456-45.928 34.682-16.432 17.087-28.878 19.214-63.011 9.368C10.559 156.95-3.54 136.531.753 105.18c4.445-32.462 16.84-57.684 38.56-75.602C61.03 11.66 95.822-3.775 114.286 1.112c15.58 4.123 28.54 18.565 32.516 39.443l127.388 90.877"
+              mask="url(#u3ybe3akwb)" />
+            <g>
+              <mask id="0qzypuvb0d" fill="#fff">
+                <use xlink:href="#kcex7jlv2c" />
+              </mask>
+              <path fill="#1A1C2E"
+                d="M37.51 69.307l16.706 3.608c1.302.28 2.584-.554 2.864-1.866l7.069-33.177c.28-1.311-.55-2.603-1.853-2.884L45.591 31.38c-1.302-.28-2.584.554-2.864 1.865l-7.069 33.178c-.279 1.311.55 2.602 1.853 2.884"
+                mask="url(#0qzypuvb0d)" />
+              <mask id="9i8gjxw3cf" fill="#fff">
+                <use xlink:href="#85b0o225we" />
+              </mask>
+              <path fill="#5E6287"
+                d="M50.773 34.496L56.3 35.69c.283.061.56-.12.621-.404.06-.285-.119-.564-.401-.625l-5.529-1.194c-.282-.061-.56.12-.62.404-.061.284.118.564.4.625"
+                mask="url(#9i8gjxw3cf)" />
+              <path fill="#FFF"
+                d="M44.649 71.817s11.556-19.996 9.464-25.429c-2.092-5.433-15.229 12.346-15.052 26.33l5.588-.901z"
+                mask="url(#9i8gjxw3cf)" />
+              <path fill="#095FCA"
+                d="M46.716 72.614c-2.92-2.634-6.335-4.753-9.629-6.775-41.83 67.447 7.64 112.28 56.857 46.443 7.528-10.07 1.981-10.207-4.574-13.183.579-1.658.593-1.655 0 0-6.556-2.976-8.468.416-12.586 7.65-26.925 47.297-62.062 15.594-30.068-34.135"
+                mask="url(#9i8gjxw3cf)" />
+              <mask id="w3m93qq75h" fill="#fff">
+                <use xlink:href="#4v89eny7pg" />
+              </mask>
+              <path fill="#1A1C2E"
+                d="M84.531 33.875c4.353-.302 9.64 2.68 11.14 7.036 1.502 4.356-1.803 8.863-5.911 10.298-4.108 1.435-12.446-2.951-13.947-7.307-1.5-4.356 3.206-9.646 8.718-10.027M128.978 73.68c7.357 7.185 10.218 22.528 4.659 33.819-5.56 11.29-18.912 14.29-27.945 9.781-9.032-4.508-16.018-23.488-8.741-40.874 4.856-11.605 22.71-11.826 32.027-2.727"
+                mask="url(#w3m93qq75h)" />
+              <mask id="rbygxsogaj" fill="#fff">
+                <use xlink:href="#f26yh3nczi" />
+              </mask>
+              <path fill="#1A1C2E"
+                d="M93.682 56.36c5.88-4.75 16.028-5.878 22.064-1.333 6.036 4.545 5.419 14.081.905 20.159-4.514 6.077-20.236 8.294-26.272 3.749-6.036-4.545-4.14-16.562 3.303-22.575"
+                mask="url(#rbygxsogaj)" />
+              <path fill="#FFF"
+                d="M102.925 64.518c-5.882 12.214-19.1 17.99-26.514 14.37-7.413-3.619-6.214-15.262-.332-27.476 5.882-12.214 14.885-15.495 22.298-11.876 7.414 3.62 10.43 12.769 4.548 24.982"
+                mask="url(#rbygxsogaj)" />
+              <path fill="#FFF"
+                d="M106.364 71.388c-1.369 2.843-5.923 5.11-7.968 4.112-2.045-.998-1.446-3.553-.077-6.396 1.369-2.842 4.307-4.693 6.352-3.695 2.045.999 3.062 3.136 1.693 5.979"
+                mask="url(#rbygxsogaj)" />
+              <mask id="s774olnfjl" fill="#fff">
+                <use xlink:href="#pwy1xd8f3k" />
+              </mask>
+              <path fill="#1A1C2E"
+                d="M108.432 57.6s1.205-9.077-3.513-14.87c-4.717-5.794-16.668-11.027-24.414-1.436 0 0-4.884 7.32 4.385 12.502 9.269 5.183 9.587-.696 12.434 6.07 2.846 6.767 8.57 4.884 9.022 6.36l2.086-8.627z"
+                mask="url(#s774olnfjl)" />
+              <mask id="hwhktpujtn" fill="#fff">
+                <use xlink:href="#hjvugb7u8m" />
+              </mask>
+              <path fill="#154790"
+                d="M80.115 233.765c10.667.483 19.008-3.196 28.139-8.554 7.02-4.12 15.997-5.823 23.369-8.688 5.824-33.209-.86-87.377-13.471-108.874-11.08-18.884-11.147-15.802-15.228-17.587-5.705-2.497-12.311-1.812-16.901 2.415-.086.08-.173.16-.26.243-5.312 5.017-5.642 16.04-6.613 27.498-.972 11.459-5.301 9.304 4.486 29.403 4.212 8.65-3.64 67.039-3.521 84.144"
+                mask="url(#hwhktpujtn)" />
+              <path fill="#FFF"
+                d="M98.633 66.257l-14.12 1.048c.14 1.947 1.81 20.429 3.693 27.177.873 2.027 4.502 2.396 8.105.824 3.24-1.413 5.335-3.91 5.095-5.873l.016-.006c-1.129-4.046-2.29-16.369-2.79-23.17"
+                mask="url(#hwhktpujtn)" />
+              <path fill="#095FCA"
+                d="M155.197 221.466c3.691 1.37 6.731 2.677 10.718 4.206 20.09-73.891 5.483-91.12-56.767-128.218-9.523-5.675-19.659 10.66-2.812 18.538 59.152 27.665 58.611 39.245 48.861 105.474"
+                mask="url(#hwhktpujtn)" />
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="bottom-left">
+        <svg xmlns="http://www.w3.org/2000/svg" style="width: 100%;" xmlns:xlink="http://www.w3.org/1999/xlink"
+          width="120" height="131" viewBox="0 0 120 131">
+          <defs>
+            <path id="rzk822wxpa" d="M0.077 0.015L119.554 0.015 119.554 130.975 0.077 130.975z" />
+            <path id="vbudmcui2c"
+              d="M49.068.015c-3.327 0-6.509.386-9.49 1.165C27.513 4.33 10.452 8.539 7.372 24.494c-1.204 6.24.162 17.78-2.545 23.536-5.751 12.223-7.339 20.406 1.28 33.594 17.524 26.817 19.823 18.84 32.456 31.987 14.045 14.615 21.943 20.819 48.906 15.46 22.817-4.533 32.054-16.547 32.084-30.593v-.147c-.015-6.439-1.958-13.3-5.408-20.06-11.01-21.57-7.633-48.151-24.453-61.844C76.379 5.589 61.702.015 49.07.015" />
+            <path id="af38xthske"
+              d="M49.068.015c-3.327 0-6.509.386-9.49 1.165C27.513 4.33 10.452 8.539 7.372 24.494c-1.204 6.24.162 17.78-2.545 23.536-5.751 12.223-7.339 20.406 1.28 33.594 17.524 26.817 19.823 18.84 32.456 31.987 14.045 14.615 21.943 20.819 48.906 15.46 22.817-4.533 32.054-16.547 32.084-30.593v-.147c-.015-6.439-1.958-13.3-5.408-20.06-11.01-21.57-7.633-48.151-24.453-61.844C76.379 5.589 61.702.015 49.07.015" />
+            <path id="ckitgeg8zg"
+              d="M49.068.015c-3.327 0-6.509.386-9.49 1.165C27.513 4.33 10.452 8.539 7.372 24.494c-1.204 6.24.162 17.78-2.545 23.536-5.751 12.223-7.339 20.406 1.28 33.594 17.524 26.817 19.823 18.84 32.456 31.987 14.045 14.615 21.943 20.819 48.906 15.46 22.817-4.533 32.054-16.547 32.084-30.593v-.147c-.015-6.439-1.958-13.3-5.408-20.06-11.01-21.57-7.633-48.151-24.453-61.844C76.379 5.589 61.702.015 49.07.015" />
+            <path id="8fxb38l0ti"
+              d="M49.068.015c-3.327 0-6.509.386-9.49 1.165C27.513 4.33 10.452 8.539 7.372 24.494c-1.204 6.24.162 17.78-2.545 23.536-5.751 12.223-7.339 20.406 1.28 33.594 17.524 26.817 19.823 18.84 32.456 31.987 14.045 14.615 21.943 20.819 48.906 15.46 22.817-4.533 32.054-16.547 32.084-30.593v-.147c-.015-6.439-1.958-13.3-5.408-20.06-11.01-21.57-7.633-48.151-24.453-61.844C76.379 5.589 61.702.015 49.07.015" />
+            <path id="844yghba7k"
+              d="M49.068.015c-3.327 0-6.509.386-9.49 1.165C27.513 4.33 10.452 8.539 7.372 24.494c-1.204 6.24.162 17.78-2.545 23.536-5.751 12.223-7.339 20.406 1.28 33.594 17.524 26.817 19.823 18.84 32.456 31.987 14.045 14.615 21.943 20.819 48.906 15.46 22.817-4.533 32.054-16.547 32.084-30.593v-.147c-.015-6.439-1.958-13.3-5.408-20.06-11.01-21.57-7.633-48.151-24.453-61.844C76.379 5.589 61.702.015 49.07.015" />
+            <path id="9e4utrn0tm"
+              d="M49.068.015c-3.327 0-6.509.386-9.49 1.165C27.513 4.33 10.452 8.539 7.372 24.494c-1.204 6.24.162 17.78-2.545 23.536-5.751 12.223-7.339 20.406 1.28 33.594 17.524 26.817 19.823 18.84 32.456 31.987 14.045 14.615 21.943 20.819 48.906 15.46 22.817-4.533 32.054-16.547 32.084-30.593v-.147c-.015-6.439-1.958-13.3-5.408-20.06-11.01-21.57-7.633-48.151-24.453-61.844C76.379 5.589 61.702.015 49.07.015" />
+            <path id="0dwpd1w1co"
+              d="M49.068.015c-3.327 0-6.509.386-9.49 1.165C27.513 4.33 10.452 8.539 7.372 24.494c-1.204 6.24.162 17.78-2.545 23.536-5.751 12.223-7.339 20.406 1.28 33.594 17.524 26.817 19.823 18.84 32.456 31.987 14.045 14.615 21.943 20.819 48.906 15.46 22.817-4.533 32.054-16.547 32.084-30.593v-.147c-.015-6.439-1.958-13.3-5.408-20.06-11.01-21.57-7.633-48.151-24.453-61.844C76.379 5.589 61.702.015 49.07.015" />
+            <path id="adoz59c7xq"
+              d="M49.068.015c-3.327 0-6.509.386-9.49 1.165C27.513 4.33 10.452 8.539 7.372 24.494c-1.204 6.24.162 17.78-2.545 23.536-5.751 12.223-7.339 20.406 1.28 33.594 17.524 26.817 19.823 18.84 32.456 31.987 14.045 14.615 21.943 20.819 48.906 15.46 22.817-4.533 32.054-16.547 32.084-30.593v-.147c-.015-6.439-1.958-13.3-5.408-20.06-11.01-21.57-7.633-48.151-24.453-61.844C76.379 5.589 61.702.015 49.07.015" />
+          </defs>
+          <g fill="none" fill-rule="evenodd">
+            <mask id="04m74gyuob" fill="#fff">
+              <use xlink:href="#rzk822wxpa" />
+            </mask>
+            <path fill="#49C9E6"
+              d="M7.372 24.494c-1.204 6.24.162 17.78-2.545 23.536-5.751 12.223-7.339 20.406 1.28 33.594 17.524 26.817 19.823 18.84 32.456 31.987 14.045 14.615 21.943 20.819 48.906 15.46 33.345-6.625 37.687-29.23 26.676-50.8-11.01-21.57-7.633-48.151-24.453-61.844C72.872 2.734 53.877-2.555 39.578 1.18 27.513 4.33 10.452 8.539 7.372 24.494"
+              mask="url(#04m74gyuob)" />
+            <g>
+              <mask id="uhvrestued" fill="#fff">
+                <use xlink:href="#vbudmcui2c" />
+              </mask>
+              <path fill="#1A1C2E"
+                d="M74.798 51.694l12.401-4.581c.967-.357 1.46-1.426 1.1-2.387L79.204 20.42c-.36-.96-1.435-1.45-2.402-1.093L64.4 23.91c-.966.357-1.459 1.425-1.1 2.386l9.096 24.306c.36.96 1.435 1.45 2.402 1.093"
+                mask="url(#uhvrestued)" />
+              <mask id="vmxtb4lr3f" fill="#fff">
+                <use xlink:href="#af38xthske" />
+              </mask>
+              <path fill="#5E6287"
+                d="M69.072 23.775l4.105-1.516c.21-.078.316-.31.238-.518-.078-.208-.31-.314-.52-.237l-4.105 1.517c-.21.077-.316.309-.238.517.078.208.31.314.52.237"
+                mask="url(#vmxtb4lr3f)" />
+              <mask id="aznh4nsd4h" fill="#fff">
+                <use xlink:href="#ckitgeg8zg" />
+              </mask>
+              <path fill="#1A1C2E"
+                d="M49.79 28.789c-3.37-.23-7.465 2.048-8.627 5.377-1.162 3.33 1.397 6.774 4.578 7.87 3.182 1.097 9.639-2.255 10.8-5.584 1.163-3.33-2.482-7.372-6.75-7.663"
+                mask="url(#aznh4nsd4h)" />
+              <mask id="6bvm64v0fj" fill="#fff">
+                <use xlink:href="#8fxb38l0ti" />
+              </mask>
+              <path fill="#1A1C2E"
+                d="M64.233 57.018c-6.167-4.797-16.986-5.724-23.547-.848-6.561 4.875-6.135 14.782-1.459 20.994s18.69 9.857 29.028 3.28c6.9-4.389 3.786-17.352-4.022-23.426"
+                mask="url(#6bvm64v0fj)" />
+              <mask id="npuwnmgydl" fill="#fff">
+                <use xlink:href="#844yghba7k" />
+              </mask>
+              <path fill="#1A1C2E"
+                d="M42.726 53.144c-6.167-4.797-16.985-5.723-23.547-.848-6.561 4.875-6.134 14.782-1.458 20.994s18.689 9.857 29.027 3.28c6.9-4.389 3.787-17.351-4.022-23.426"
+                mask="url(#npuwnmgydl)" />
+              <g fill="#1A1C2E">
+                <path
+                  d="M20.594 3.241C16.04-.389 8.18-1.251 3.507 2.223c-4.674 3.473-4.197 10.76-.7 15.405 3.495 4.645 15.67 6.339 20.345 2.866 4.674-3.474 3.206-12.657-2.558-17.253"
+                  transform="translate(22.11 42.731)" />
+              </g>
+              <g fill="#FFF">
+                <path
+                  d="M2.65 20.17c4.556 9.334 14.792 13.748 20.533 10.982 5.741-2.766 4.813-11.664.257-20.998C18.885.82 11.913-1.688 6.172 1.078.432 3.844-1.905 10.836 2.651 20.17"
+                  transform="translate(32.895 32.038)" />
+              </g>
+              <g fill="#FFF">
+                <path
+                  d="M.526 5.057C1.586 7.23 5.114 8.963 6.697 8.2c1.583-.763 1.12-2.715.06-4.888C5.697 1.14 3.421-.275 1.837.488c-1.583.763-2.37 2.397-1.31 4.57"
+                  transform="translate(32.356 52.4)" />
+              </g>
+              <g>
+                <path fill="#1A1C2E"
+                  d="M.543 16.977s-.933-6.936 2.72-11.364c3.654-4.427 12.908-8.426 18.908-1.097 0 0 3.781 5.594-3.397 9.555-7.177 3.96-7.424-.533-9.629 4.639-2.204 5.171-6.638 3.732-6.987 4.86L.543 16.978z"
+                  transform="translate(30.738 29.943)" />
+                <path fill="#3C8CF0"
+                  d="M55.454 23.582c2.694-1.428 5.426-2.651 8.182-3.768 19.826 49.614-2.268 85.062-50.126 43.135-7.32-6.414-4.156-7.377 1.482-10.444-.661-1.422-.668-1.42 0 0 5.637-3.067 5.744-1.349 10.923 4.11 33.861 35.693 41.48-3.207 29.539-33.033"
+                  transform="translate(30.738 29.943)" />
+              </g>
+              <g>
+                <mask id="esxm3ufp5n" fill="#fff">
+                  <use xlink:href="#9e4utrn0tm" />
+                </mask>
+                <path fill="#327FDF"
+                  d="M53.21 181.55c-8.26.369-14.72-2.443-21.79-6.537-5.438-3.149-12.39-4.45-18.098-6.64-4.51-25.379.665-66.775 10.432-83.204 8.58-14.432 8.632-12.076 11.792-13.44 4.419-1.909 9.535-1.385 13.09 1.845l.201.186c4.113 3.834 4.369 12.258 5.121 21.015.752 8.756 4.105 7.11-3.475 22.47-3.261 6.61 2.819 51.233 2.728 64.305"
+                  mask="url(#esxm3ufp5n)" />
+              </g>
+              <g>
+                <mask id="rbdeyffyip" fill="#fff">
+                  <use xlink:href="#0dwpd1w1co" />
+                </mask>
+                <path fill="#FFF"
+                  d="M38.87 53.536l10.935.801c-.109 1.488-1.402 15.612-2.86 20.77-.676 1.549-3.487 1.83-6.277.63-2.51-1.08-4.131-2.988-3.946-4.49l-.012-.004c.874-3.092 1.773-12.509 2.16-17.707"
+                  mask="url(#rbdeyffyip)" />
+              </g>
+              <g>
+                <mask id="ktwez4eq6r" fill="#fff">
+                  <use xlink:href="#adoz59c7xq" />
+                </mask>
+                <path fill="#3C8CF0"
+                  d="M-4.935 172.15c-2.858 1.048-5.213 2.046-8.3 3.215-15.558-56.47-4.246-69.637 43.962-97.987 7.374-4.337 15.224 8.146 2.177 14.167-45.808 21.142-45.39 29.991-37.839 80.605"
+                  mask="url(#ktwez4eq6r)" />
+              </g>
+              <g fill="#FFF">
+                <path d="M10.543 19.548S-.477 5.667.54 1.33c1.017-4.336 13.01 7.696 14.385 18.296l-4.382-.078z"
+                  transform="translate(77.655 34.22)" />
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <svg class="karo-bottom-svg" xmlns="http://www.w3.org/2000/svg" width="1600" height="201" viewBox="0 0 1600 201">
+      <g fill="#000A3A" fill-rule="evenodd">
+        <path d="M79 124L943 124 942.773 191 79 191z" />
+        <path
+          d="M310.294 40.308c-58.813 0-108.412 39.225-123.789 92.802h247.578c-15.377-53.577-64.976-92.802-123.789-92.802" />
+        <path
+          d="M129.262 66.555c-42.077 0-77.562 28.131-88.563 66.555h177.126c-11.001-38.424-46.486-66.555-88.563-66.555" />
+        <path
+          d="M50.136 82.89c-23.808 0-43.886 15.868-50.11 37.543h100.22C94.023 98.758 73.945 82.89 50.137 82.89M647.642 40.308c-58.813 0-108.412 39.225-123.789 92.802h247.578c-15.377-53.577-64.975-92.802-123.789-92.802" />
+        <path
+          d="M486.055 0C402.101 0 331.3 56.262 309.35 133.11h353.413C640.812 56.262 570.01 0 486.055 0M1148.706 67C1064.752 67 993.95 123.262 972 200.11h353.413C1303.463 123.262 1232.66 67 1148.706 67M770.47 84.616c-31.467 0-58.005 20.497-66.232 48.494h132.466c-8.227-27.997-34.765-48.494-66.233-48.494" />
+        <path d="M1422.062 51c-58.814 0-108.412 39.225-123.79 92.802h247.579C1530.474 90.225 1480.875 51 1422.06 51" />
+        <path
+          d="M1299.233 95.308c-31.468 0-58.006 20.497-66.233 48.494h132.466c-8.227-27.997-34.765-48.494-66.233-48.494M864.708 62.573c-44.561 0-82.142 29.814-93.793 70.537h187.587c-11.651-40.723-49.231-70.537-93.794-70.537" />
+        <path
+          d="M971.75 112.193c-31.477 0-58.021 20.63-66.25 48.807H1038c-8.23-28.178-34.774-48.807-66.25-48.807M1510.563 50C1468.486 50 1433 78.13 1422 116.555h177.126C1588.125 78.131 1552.64 50 1510.563 50" />
+      </g>
+    </svg>
+  </div>
+  <script type="text/javascript">
+    let gotMsg = true;
+    let timeoutIndex = 0;
+    let reciveItemInfos = [];
+    let sendItemInfos = [];
+    let allItemMap = {};
+    let foldersMap = {};
+    let sessionId = "";
+    let baseUrl = "http://xxx.xxx.xxx.xxx:xxxx";
+    let hotspotName = "";
+    let downloading = false;
+    let uploading = false;
+    let processing = false;
+    let generating = false;
+
+    class File {
+      constructor(size, name, id, g_id) {
+        this.size = size;
+        this.name = name;
+        this.id = id;
+        this.g_id = g_id;
+      }
+    }
+
+    class ItemInfo {
+      constructor(id, file, typ, status, xhr, coverID, sizeID, statusID, progressId, contentId, msgId, totalSize, currentSize) {
+        this.id = id;
+        this.file = file;
+        this.typ = typ;
+        this.status = status;
+        this.xhr = xhr;
+        this.coverID = coverID;
+        this.sizeID = sizeID;
+        this.statusID = statusID;
+        this.progressId = progressId;
+        this.contentId = contentId;
+        this.msgId = msgId;
+        this.totalSize = totalSize;
+        this.currentSize = currentSize;
+      }
+    }
+
+    // format
+    function getRandomId() {
+      return Math.random().toString(33);
+    }
+
+    function getSizeStr(size) {
+      if (size < 1024) {
+        return size + "B";
+      }
+      if (size < 1024 * 1024) {
+        return (size / 1024).toFixed(2) + "KB";
+      }
+      if (size < 1024 * 1024 * 1024) {
+        return (size / 1024 / 1024).toFixed(2) + "MB";
+      }
+      return (size / 1024 / 1024 / 1024).toFixed(2) + "GB";
+    }
+
+    function newXHR () {
+      if (window.XMLHttpRequest) {
+        return new XMLHttpRequest();
+      } else {
+        return new ActiveXObject("Microsoft.XMLHTTP");
+      }
+    }
+
+    let refreshView = function (itemInfo, withCover) {
+      if (itemInfo.file.folderId) {
+        return;
+      }
+
+      try {
+        let statusElem = document.getElementById(itemInfo.statusID);
+        let contentElem = document.getElementById(itemInfo.contentId);
+        let msgElem = document.getElementById(itemInfo.msgId);
+        let processElem = document.getElementById(itemInfo.progressId);
+
+        switch (itemInfo.status) {
+          case -1:
+            statusElem.classList = "msg-status done";
+            break;
+          case -2:
+            statusElem.classList = "msg-status err";
+            contentElem.classList = "msg-content err";
+            msgElem.classList = "msg";
+            break;
+          case -4:
+            statusElem.classList = "msg-status";
+            contentElem.classList = "msg-content";
+            msgElem.classList = "msg cancel";
+        }
+
+        if ([-1, -2, -4].includes(itemInfo.status)) {
+          processElem.style.width = 0;
+          statusElem.removeAttribute('onclick');
+          processing = false;
+        }
+
+        if (withCover) {
+          refreshCover(itemInfo);
+        }
+
+        if (itemInfo.status == 2) {
+          processing = true;
+        }
+      } catch (e) {
+        console.log(e.toString());
+      }
+    }
+
+    let refreshCover = function (itemInfo) {
+      try {
+        if (!itemInfo.isImage) {
+          let img = new Image();
+          let elem = document.getElementById(itemInfo.coverID);
+
+          if (elem == null) {
+            return;
+          }
+
+          img.onload = function () {
+            elem.src = img.src;
+            img.onload = null;
+            img = null;
+          }
+          img.src = `/file_cover?id=${itemInfo.id}`;
+        }
+      } catch (e) {
+        console.log(e.toString());
+      }
+    }
+
+    function cancelItem(item) {
+      try {
+        if (item.xhr) {
+          item.xhr.abort();
+        }
+      } catch (e) {
+        console.log(e);
+      }
+      item.status = -4;
+      sendCancelItem(item);
+      refreshView(item);
+    }
+
+    function cancelUpload(data) {
+      for (let i = 0; i < sendItemInfos.length; i++) {
+        let item = sendItemInfos[i]
+        let id = item.statusID;
+        if (data.id == id) {
+          cancelItem(item);
+          sendItemInfos.splice(i, 1);
+          break;
+        }
+      }
+      for (let i = 0; i < reciveItemInfos.length; i++) {
+        let item = reciveItemInfos[i];
+        let recId = item.statusID;
+        if (data.id == recId) {
+          cancelItem(item);
+          reciveItemInfos.splice(i, 1);
+          break;
+        }
+      }
+    }
+
+    function checkTransfer() {
+      if (downloading || uploading) {
+        disableSend();
+      } else {
+        enableSend();
+      }
+      if (generating) {
+        startLoading();
+      } else {
+        endLoading();
+      }
+    }
+
+    function endUpload () {
+      generating = false;
+      uploading = false;
+      checkTransfer();
+    }
+
+    // drag & drop
+    var board = document.getElementById("board");
+    var form = document.getElementById("dialogForm");
+
+    var isAdvancedUpload = function () {
+      var div = document.createElement('div');
+      return (('draggable' in div) || ('ondragstart' in div && 'ondrop' in div)) && 'FormData' in window &&
+        'FileReader' in window;
+    }();
+    var isInputDir = function () {
+      var input = document.createElement('input');
+      return ('webkitdirectory' in input 
+        || 'mozdirectory' in input 
+        || 'odirectory' in input 
+        || 'msdirectory' in input 
+        || 'directory' in input);
+    }();
+    var isMobile = function () {
+      return /Android|webOS|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
+    }();
+
+    function visibleForm() {
+      form.style.visibility = "visible";
+    }
+
+    function hiddenForm() {
+      form.style.visibility = "hidden";
+    }
+
+    !function(e,n){"object"==typeof exports&&"undefined"!=typeof module?n():"function"==typeof define&&define.amd?define(n):n()}(0,function(){"use strict";function e(e){var n=this.constructor;return this.then(function(t){return n.resolve(e()).then(function(){return t})},function(t){return n.resolve(e()).then(function(){return n.reject(t)})})}function n(e){return!(!e||"undefined"==typeof e.length)}function t(){}function o(e){if(!(this instanceof o))throw new TypeError("Promises must be constructed via new");if("function"!=typeof e)throw new TypeError("not a function");this._state=0,this._handled=!1,this._value=undefined,this._deferreds=[],c(e,this)}function r(e,n){for(;3===e._state;)e=e._value;0!==e._state?(e._handled=!0,o._immediateFn(function(){var t=1===e._state?n.onFulfilled:n.onRejected;if(null!==t){var o;try{o=t(e._value)}catch(r){return void f(n.promise,r)}i(n.promise,o)}else(1===e._state?i:f)(n.promise,e._value)})):e._deferreds.push(n)}function i(e,n){try{if(n===e)throw new TypeError("A promise cannot be resolved with itself.");if(n&&("object"==typeof n||"function"==typeof n)){var t=n.then;if(n instanceof o)return e._state=3,e._value=n,void u(e);if("function"==typeof t)return void c(function(e,n){return function(){e.apply(n,arguments)}}(t,n),e)}e._state=1,e._value=n,u(e)}catch(r){f(e,r)}}function f(e,n){e._state=2,e._value=n,u(e)}function u(e){2===e._state&&0===e._deferreds.length&&o._immediateFn(function(){e._handled||o._unhandledRejectionFn(e._value)});for(var n=0,t=e._deferreds.length;t>n;n++)r(e,e._deferreds[n]);e._deferreds=null}function c(e,n){var t=!1;try{e(function(e){t||(t=!0,i(n,e))},function(e){t||(t=!0,f(n,e))})}catch(o){if(t)return;t=!0,f(n,o)}}var a=setTimeout;o.prototype["catch"]=function(e){return this.then(null,e)},o.prototype.then=function(e,n){var o=new this.constructor(t);return r(this,new function(e,n,t){this.onFulfilled="function"==typeof e?e:null,this.onRejected="function"==typeof n?n:null,this.promise=t}(e,n,o)),o},o.prototype["finally"]=e,o.all=function(e){return new o(function(t,o){function r(e,n){try{if(n&&("object"==typeof n||"function"==typeof n)){var u=n.then;if("function"==typeof u)return void u.call(n,function(n){r(e,n)},o)}i[e]=n,0==--f&&t(i)}catch(c){o(c)}}if(!n(e))return o(new TypeError("Promise.all accepts an array"));var i=Array.prototype.slice.call(e);if(0===i.length)return t([]);for(var f=i.length,u=0;i.length>u;u++)r(u,i[u])})},o.resolve=function(e){return e&&"object"==typeof e&&e.constructor===o?e:new o(function(n){n(e)})},o.reject=function(e){return new o(function(n,t){t(e)})},o.race=function(e){return new o(function(t,r){if(!n(e))return r(new TypeError("Promise.race accepts an array"));for(var i=0,f=e.length;f>i;i++)o.resolve(e[i]).then(t,r)})},o._immediateFn="function"==typeof setImmediate&&function(e){setImmediate(e)}||function(e){a(e,0)},o._unhandledRejectionFn=function(e){void 0!==console&&console&&console.warn("Possible Unhandled Promise Rejection:",e)};var l=function(){if("undefined"!=typeof self)return self;if("undefined"!=typeof window)return window;if("undefined"!=typeof global)return global;throw Error("unable to locate global object")}();"Promise"in l?l.Promise.prototype["finally"]||(l.Promise.prototype["finally"]=e):l.Promise=o});
+
+    function getFilesWebkitDataTransferItems(dataTransferItems) {
+      function traverseFileTreePromise(item, path='', folderId='', root=false) {
+        if (item == null) {
+          return;
+        }
+        return new Promise( resolve => {
+          if (item.isFile) {
+            item.file(file => {
+              // file.filepath = path + file.name //save full path
+              file.filepath = path
+              file.folderId = folderId
+              files.push(file)
+              console.log(path);
+              resolve(file)
+            })
+          } else if (item.isDirectory) {
+            let dirReader = item.createReader()
+            path = path + item.name + "/"
+            item.id = ''
+
+            if (root) {
+              path = ''
+              item.id = getRandomId()
+              item.type = 6
+              files.push(item)
+            }
+
+            const iterationAttempts = [];
+            function readEntries() {
+              dirReader.readEntries(entries => {
+                if (!entries.length) {
+                  resolve(Promise.all(iterationAttempts));
+                } else {
+                  // console.log(entries);
+                  iterationAttempts.push(Promise.all(entries.map((ientry) => {
+                    return traverseFileTreePromise(ientry, path, folderId + item.id);
+                  })));
+                  readEntries();
+                }
+              }, error => reject(error));
+            }
+            readEntries();
+          }
+        })
+      }
+
+      let files = []
+      generating = true;
+      checkTransfer();
+
+      return new Promise((resolve, reject) => {
+        let entriesPromises = []
+        for (let it of dataTransferItems)
+          entriesPromises.push(traverseFileTreePromise(it.webkitGetAsEntry(), '', '', true))
+        Promise.all(entriesPromises)
+          .then(entries => {
+            resolve(files)
+          })
+      })
+    }
+
+    if (isAdvancedUpload) {
+      ['drag', 'dragstart', 'dragend', 'dragover', 'dragenter', 'dragleave', 'drop'].forEach(function (event) {
+        form.addEventListener(event, function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+        });
+        board.addEventListener(event, function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+        });
+      });
+      ['dragover', 'dragenter'].forEach(function (event) {
+        form.addEventListener(event, function () {
+          form.classList.add('is-dragover');
+        });
+      });
+      ['dragleave', 'dragend', 'drop'].forEach(function (event) {
+        form.addEventListener(event, function () {
+          form.classList.remove('is-dragover');
+          hiddenForm();
+          hiddenSubSend();
+        });
+      });
+      form.addEventListener('drop', function (e) {
+        hiddenForm();
+        hiddenSubSend();
+        // droppedFiles = e.dataTransfer.files;
+        // onFilesGet(droppedFiles);
+        onSelectFiles(e);
+      });
+    }
+
+    if (!isInputDir || isMobile) {
+      document.getElementById('input_folder').style.display = 'none';
+      document.getElementById('btnSendFolder').style.display = 'none';
+    }
+
+    // send
+    function handleClickSend(id) {
+      // input_file input_folder
+      if (id == 'send_btn') {
+        document.getElementById("btnSendSub").style.display = 'block';
+        return;
+      } else {
+        hiddenSubSend();
+      }
+      
+      let input_file = document.getElementById(id);
+      input_file.value = null;
+      input_file.click();
+      hiddenForm();
+    }
+
+    board.addEventListener('click', function(e) {
+      if (e.target.id == 'btnSend') {
+        return;
+      }
+      hiddenSubSend();
+    });
+
+    function getSendItem() {
+      for (let item of sendItemInfos) {
+        if (item.typ != 6 && item.status == 1) {
+          if (item.file.folderId && [-1, -2, -4].includes(foldersMap[item.file.folderId].status)) {
+            continue;
+          }
+          uploading = true;
+          checkTransfer();
+          return item;
+        }
+      }
+      uploading = false;
+      checkTransfer();
+      return null;
+    }
+
+    function uploadNext(itemInfo) {
+      refreshView(itemInfo);
+      let sendItem = getSendItem();
+      if (sendItem == null) {
+        return;
+      }
+      ajaxUpload(baseUrl, sendItem, onProgressChanged, onSuccess, onFail, onAbort);
+    }
+
+    function onSubFileEnd(itemInfo, status) {
+      if (itemInfo.file.folderId) {
+        let folder = foldersMap[itemInfo.file.folderId];
+        folder.currentSize += itemInfo.totalSize;
+        folder.currentLength += 1;
+        console.log(folder.currentLength, folder.totalLength);
+        if (folder.currentLength == folder.totalLength) {
+          folder.status = -1;
+        }
+        refreshView(folder);
+      }
+    }
+
+    function onSuccess(itemInfo, message, xhr) {
+      if (itemInfo.file.folderId) {
+        onSubFileEnd(itemInfo, -1);
+      } else {
+        refreshCover(itemInfo);
+      }
+
+      itemInfo.status = -1;
+      uploadNext(itemInfo);
+    }
+
+    function onFail(itemInfo, code, xhr) {
+      itemInfo.status = -2;
+      try {
+        xhr.abort();
+      } catch (e) {
+        console.log(e.toString());
+      }
+      onSubFileEnd(itemInfo, -2);
+      uploadNext(itemInfo);
+    }
+
+    function onAbort(itemInfo, xhr) {
+      itemInfo.status = -4;
+      onSubFileEnd(itemInfo, -2);
+      uploadNext(itemInfo);
+    }
+
+    function onProgressChanged(item, xhr, progress, total) {
+      try {
+        if (item.status == -4) {
+          xhr.abort();
+          return;
+        }
+
+        item.currentSize = progress;
+        item.totalSize = total;
+
+        if (item.file.folderId) {
+          let folder = foldersMap[item.file.folderId];
+          total = folder.totalSize;
+          progress = folder.currentSize + progress;
+          progress = progress > total ? total : progress;
+          item = folder;
+        }
+
+        document.getElementById(item.sizeID).innerHTML = getSizeStr(progress) + "/" + getSizeStr(total);
+        document.getElementById(item.progressId).style.width = (progress / total * 100).toFixed(0) + "%";
+        refreshView(item);
+      } catch (e) {
+        console.log(e.toString());
+      }
+    }
+
+    function ajaxUpload(baseUrl, itemInfo, funcInProgress, funcSuccess, funcFail, funcAbort) {
+      let xhr = newXHR();
+      itemInfo.xhr = xhr;
+      let formdata = new FormData();
+      formdata.append("file", itemInfo.file);
+
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState == 4) {
+          if (xhr.status == 200) {
+            funcSuccess(itemInfo, xhr.responseText, xhr);
+          } else {
+            funcFail(itemInfo, xhr.status, xhr);
+          }
+        }
+      };
+
+      let url = baseUrl + "/upload_file";
+      xhr.open("POST", url, true);
+
+      xhr.upload.onprogress = function (event) {
+        onProgressChanged(itemInfo, xhr, event.loaded, event.total);
+      };
+
+      xhr.setRequestHeader("item_id", itemInfo.id);
+      xhr.setRequestHeader("status", itemInfo.status);
+      xhr.setRequestHeader("sessionId", sessionId);
+      xhr.send(formdata);
+
+      xhr.onabort = function () {
+        funcAbort(itemInfo, xhr);
+      };
+
+      itemInfo.status = 2;
+    }
+
+    function uploadSequentiallyAsync() {
+      let sendItem = getSendItem();
+      if (sendItem == null) {
+        return;
+      }
+      // console.log("uploadSequentiallyAsync", sendItem);
+      ajaxUpload(baseUrl, sendItem, onProgressChanged, onSuccess, onFail, onAbort);
+    }
+
+    function sendFileListInfo(itemInfos) {
+      if (itemInfos.length == 0) {
+        endUpload();
+        return;
+      }
+
+      if (!connected) {
+        generating = false;
+        checkTransfer();
+        showTips("Please make sure PC is connected to hotspot.");
+        return;
+      }
+
+      let result = [];
+      for (let i = 0; i < itemInfos.length; i++) {
+        let item = itemInfos[i];
+        let file = item.file;
+
+        if (item.typ == 6) {
+          result.push({
+            "id": item.id,
+            "name": file.name,
+            "type": 6
+          });
+        } else {
+          result.push({
+            "name": file.name,
+            "id": item.id,
+            "size": file.size,
+            "path": file.filepath,
+            "folderId": file.folderId
+          })
+        }
+
+        if (item.file.folderId) {
+          let folder = foldersMap[item.file.folderId];
+          folder.totalSize += item.totalSize;
+          folder.totalLength += 1;
+        }
+      }
+      
+      itemInfos = itemInfos.filter(function(item) {
+        return item.typ != 6 || item.totalLength > 0
+      });
+
+      if (itemInfos.length == 0) {
+        showTips('Does not support sharing empty folder.');
+        generating = false;
+        uploading = false;
+        checkTransfer();
+        return;
+      }
+
+      let msgContainer = document.createElement("div");
+      msgContainer.setAttribute("class", "pc-msg");
+
+      let xhr = newXHR();
+      xhr.timeout = 10000;
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState == 4) {
+          if (xhr.status == 200) {
+            let res = JSON.parse(xhr.responseText);
+            let dialog = document.getElementById("dialog");
+            dialog.appendChild(msgContainer);
+
+            for (let j = 0; j < itemInfos.length; j++) {
+              let item = itemInfos[j];
+              let resultId = res[item.id];
+
+              if (item.file.folderId) {
+                let folder = foldersMap[item.file.folderId];
+                item.folderId = res[item.folderId];
+              }
+
+              item.id = resultId;
+              sendItemInfos.push(item);
+              allItemMap[resultId] = item;
+            }
+
+            for (let j = 0; j < itemInfos.length; j++) {
+              let item = itemInfos[j];
+              
+              if (item.file.folderId) {
+                continue;
+              }
+              
+              msgContainer.innerHTML += generateMsgItem(item, "send");
+              let current = item.currentSize;
+              let total = item.totalSize;
+              document.getElementById(item.sizeID).innerHTML = getSizeStr(current) + "/" + getSizeStr(total);
+              document.getElementById(item.progressId).style.width = (current / total * 100).toFixed(0) + "%";
+
+              if (item.isImage) {
+                let previewReader = new FileReader();
+                previewReader.onload = function() {
+                  document.getElementById(item.coverID).src = this.result;
+                }
+                previewReader.readAsDataURL(item.file);
+              }
+            }
+
+            uploadSequentiallyAsync();
+          } else {
+            uploading = false;
+            showTips("Transfer files failed.");
+            console.log("upload files failed!");
+          }
+          generating = false;
+          checkTransfer();
+          document.getElementById("input_file").value = null;
+        }
+      };
+
+      xhr.open("POST", baseUrl + "/upload_list_info", true);
+      xhr.setRequestHeader("sessionId", sessionId);
+      xhr.send(JSON.stringify(result));
+    }
+
+    function onSelectFiles(e) {
+      if (e.type == "drop") {
+        var items = e.dataTransfer.items;
+        getFilesWebkitDataTransferItems(items)
+        .then(files => {
+          onFilesGet(files);
+        });
+      }
+
+      if (e.type == "change") {
+        let input_file = document.getElementById("input_file");
+        files = input_file.files;
+        onFilesGet(files);
+      }
+    }
+
+    function onSelectFolder(e) {
+      files = Array.from(e.target.files);
+      let folderName = files[0].webkitRelativePath.split('/')[0];
+      let folderId = getRandomId();
+      for (let i = 0; i < files.length; i++) {
+        let f = files[i];
+        f.filepath = f.webkitRelativePath.replace(/^[^\/]+\//, '');
+        f.filepath = f.filepath.replace(/[^\/]+$/, '');
+        console.log(f.filepath);
+        f.folderId = folderId;
+      }
+      files.push({
+        id: folderId,
+        name: folderName,
+        type: 6
+      })
+      onFilesGet(files);
+    }
+
+    function onFilesGet(file) {
+      let files = file;
+      if (file == undefined) {
+        let input_file = document.getElementById("input_file");
+        files = input_file.files;
+      }
+
+      let filesLen = files.length;
+      if (filesLen== 0) {
+        return;
+      }
+
+      if (downloading) {
+        showTips("Please continue to share after the current transmission is completed.");
+        return;
+      }
+
+      let temp = [];
+      let unsupported = [];
+
+      uploading = true;
+      generating = true;
+      checkTransfer();
+
+      for (let i = 0; i < filesLen; i++) {
+        let f = files[i];
+
+        if (f.type == 6) {
+          let itemInfo = new ItemInfo(f.id, f, f.type, 1, null, getRandomId(), getRandomId(), getRandomId(),
+            getRandomId(), getRandomId(), getRandomId(), 0, 0);
+          itemInfo.totalLength = 0;
+          itemInfo.currentLength = 0;
+          temp.push(itemInfo);
+          foldersMap[itemInfo.file.id] = itemInfo;
+          onFileLoaded(temp, unsupported, i, filesLen);
+        } else {
+          let isImage = f.type.split("/")[0] === "image";
+          let reader = new FileReader();
+
+          reader.onload = function(e) {
+            let itemInfo = new ItemInfo(getRandomId(), f, null, 1, null, getRandomId(), getRandomId(), getRandomId(),
+              getRandomId(), getRandomId(), getRandomId(), f.size, 0);
+            
+            if (isImage) {
+              itemInfo.isImage = true;
+            }
+            
+            temp.push(itemInfo);
+            onFileLoaded(temp, unsupported, i, filesLen);
+          };
+
+          reader.onerror = function(e) {
+            unsupported.push(f.name);
+            onFileLoaded(temp, unsupported, i, filesLen);
+          };
+
+          reader.readAsArrayBuffer(f.slice(0, 1));
+        }
+      }
+    }
+
+    function onFileLoaded(temp, unsupported, index, len) {
+      if (temp.length + unsupported.length != len) {
+        return;
+      }
+
+      if (unsupported.length > 0) {
+        showTips(`These files's type is not supported yet: ${unsupported.join(', ')}`);
+      }
+
+      if (temp.length == 0) {
+        endUpload();
+        return;
+      }
+
+      sendFileListInfo(temp);
+    }
+
+    // download
+    function getNextDownloadItem() {
+      for (let item of reciveItemInfos) {
+        if (item.status == 2) {
+          downloading = true;
+          checkTransfer();
+          return;
+        }
+        if (item.status == 1) {
+          return item;
+        }
+      }
+      downloading = false;
+      checkTransfer();
+      return null;
+    }
+
+    function downloadSuccess(item) {
+      item.status = -1;
+      refreshView(item, true);
+    }
+
+    function downloadError(item) {
+      item.status = -2;
+      refreshView(item, true);
+    }
+
+    function downloadProgress(progress, total, item) {
+      try {
+        item.currentSize = progress;
+        item.totalSize = total;
+        document.getElementById(item.sizeID).innerHTML = getSizeStr(progress) + "/" + getSizeStr(total);
+        document.getElementById(item.progressId).style.width = (progress / total * 100).toFixed(0) + "%";
+        refreshView(item);
+      } catch (e) {
+        console.log(e.toString());
+      }
+    }
+
+    function downloadAbort(item) {
+      try {
+        item.status = -4;
+        item.xhr.abort();
+        refreshView(item);
+      } catch (e) {
+        console.log(e.toString());
+      }
+    }
+
+    function startDownloadSequentially() {
+      let downloadItem = getNextDownloadItem();
+
+      if (downloadItem == null) {
+        return;
+      }
+
+      downloading = true;
+      checkTransfer();
+      downloadItem.status = 2;
+      let downloadXhr = newXHR();
+      downloadItem.xhr = downloadXhr;
+
+      downloadXhr.onload = function () {
+        let fileName = downloadXhr.getResponseHeader("name");
+        fileName = fileName.replace(/\+/g, '%20');
+        fileName = decodeURI(fileName);
+        fileName = fileName ? fileName : new Date().getMilliseconds().toString();
+
+        let blob = downloadXhr.response;
+
+        if (blob.size == 0) {
+          return;
+        }
+
+        let uri = window.URL.createObjectURL(blob);
+        let link = document.createElement("a");
+        link.setAttribute("class", "ehidden");
+        link.download = fileName;
+        link.href = uri;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      };
+
+      downloadXhr.onprogress = function (event) {
+        if (downloadItem.status == -4) {
+          downloadXhr.abort();
+          return;
+        }
+        try {
+          console.log(downloadXhr.response.size);
+        } catch (e) {
+          console.log(e.toString());
+        }
+        downloadProgress(event.loaded, event.total, downloadItem);
+      };
+
+      downloadXhr.onreadystatechange = function () {
+        if (downloadXhr.readyState == 4) {
+          if (downloadXhr.status == 200 && (downloadItem.typ == 6 || downloadItem.currentSize == downloadItem.totalSize)) {
+            downloadSuccess(downloadItem);
+          } else {
+            downloadError(downloadItem);
+          }
+        }
+      };
+
+      downloadXhr.onabort = function () {
+        downloadAbort(downloadItem);
+      };
+
+      downloadXhr.responseType = "blob";
+      downloadXhr.open("GET", baseUrl + "/get_download_item", true);
+      downloadXhr.setRequestHeader("item_id", downloadItem.id);
+      downloadXhr.setRequestHeader("g_id", downloadItem.file.g_id);
+      downloadXhr.setRequestHeader("status", downloadItem.status);
+      downloadXhr.setRequestHeader("sessionId", sessionId);
+      downloadXhr.send(null);
+    }
+
+    function generateMsgItem(info) {
+      let file = info.file;
+      let zippedFolder = info.typ == 6 ? 'zipped-folder' : '';
+      let html = `<div class='msg' id='${sanitizeHTML(info.msgId)}'>
+          <div class='msg-container'>
+            <div class='msg-icon'>
+              <img class='msg-icon-img lazy ${zippedFolder}' id='${sanitizeHTML(info.coverID)}'/>
+            </div>
+            <div class='msg-content' id='${sanitizeHTML(info.contentId)}'>
+              <div class='msg-name'>${sanitizeHTML(file.name)}</div>
+              <div class='msg-size' id='${sanitizeHTML(info.sizeID)}'></div>
+            </div>
+            <div class='msg-status ing' id='${sanitizeHTML(info.statusID)}' onclick='cancelUpload(this)'></div>
+            <div class='msg-process'></div>
+            <div class='msg-process-now' id='${sanitizeHTML(info.progressId)}'></div>
+          </div>
+        </div>`
+      return html;
+    }
+
+    // prevent xss
+    var sanitizeHTML = function(str) {
+      var temp = document.createElement("div");
+      temp.textContent = str;
+      return temp.innerHTML;
+    };
+
+    function showTips(text) {
+      let dialog = document.getElementById("dialog");
+      let tip = document.createElement("div");
+      let span = document.createElement("span");
+      span.setAttribute("class", "tips");
+      span.innerText = text;
+      tip.appendChild(span);
+      dialog.appendChild(tip);
+    }
+
+    let downloadsPool = [];
+    let downContainerID = "";
+
+    function startRenderDownloads() {
+      if (downloadsPool.length == 0) {
+        return;
+      }
+
+      hiddenForm();
+
+      let workPool = downloadsPool.splice(0, 4);
+      let msgContainer = undefined;
+
+      if (!downContainerID) {
+        downContainerID = getRandomId();
+        msgContainer = document.createElement("div");
+        msgContainer.setAttribute("class", "phone-msg");
+        msgContainer.setAttribute("id", downContainerID);
+        let dialog = document.getElementById("dialog");
+        dialog.appendChild(msgContainer);
+      } else {
+        msgContainer = document.getElementById(downContainerID);
+      }
+
+      for (let item of workPool) {
+        let f = new File(item.size, item.name, item.id, item.g_id);
+        let itemInfo = new ItemInfo(item.id, f, item.type, 1, null, getRandomId(), getRandomId(), getRandomId(), getRandomId(),
+          getRandomId(),
+          getRandomId(), item.size, 0);
+        reciveItemInfos.push(itemInfo);
+        allItemMap[item.id] = itemInfo;
+
+        msgContainer.innerHTML += generateMsgItem(itemInfo, "recive");
+        let size = getSizeStr(itemInfo.currentSize) + "/" + getSizeStr(itemInfo.totalSize);
+        document.getElementById(itemInfo.sizeID).innerHTML = size;
+        document.getElementById(itemInfo.progressId).style.width = itemInfo.currentSize / itemInfo.totalSize;
+      }
+
+      if (downloadsPool.length == 0) {
+        downContainerID = "";
+      }
+    }
+
+    function handleDownloads(result) {
+      // console.log("handleDownloads :" + result);
+
+      if (result.length > 0) {
+        downloadsPool = downloadsPool.concat(result);
+      }
+
+      startRenderDownloads();
+      startDownloadSequentially();
+    }
+
+    function sendCancelItem(item) {
+      let xhr = newXHR();
+      xhr.open("GET", baseUrl + "/cancel_item", true);
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState == 4) {
+          if (xhr.status == 200) {
+            console.log("cancel ok");
+          } else {
+            console.log("cacnel err");
+          }
+        }
+      };
+      xhr.setRequestHeader("item_id", item.id);
+      xhr.setRequestHeader("sessionId", sessionId);
+      let gid = item.file.g_id;
+      if (gid) {
+        xhr.setRequestHeader("g_id", gid);
+      }
+      xhr.send(null);
+    }
+
+    function handleCancels(result) {
+      if (result.length > 0) {
+        console.log("handleCancels :" + result);
+      }
+
+      for (let i = 0; i < result.length; i++) {
+        let rId = result[i].id;
+        let item = allItemMap[rId];
+        if (item) {
+          try {
+            item.xhr.abort();
+          } catch (e) {
+            sendCancelItem(item);
+          }
+          item.status = -4;
+          refreshView(item);
+        }
+      }
+    }
+
+    function handleHeartBeatRes(res) {
+      let result = JSON.parse(res);
+      handleDownloads(result.downloadInfos);
+      handleCancels(result.cancelItems);
+    }
+
+    let heartInterval = undefined;
+    let connected = false;
+    let lostBeatTimes = 0;
+
+    function startHeartBeat() {
+      if (!gotMsg) {
+        return;
+      }
+
+      gotMsg = false;
+      heartInterval = setInterval(function () {
+        let xhr = newXHR();
+        xhr.timeout = 1500;
+
+        xhr.onreadystatechange = function () {
+          if (xhr.readyState == 4) {
+            if (xhr.status == 200) {
+              handleHeartBeatRes(xhr.responseText);
+              connected = true;
+              showConnect();
+              checkTransfer();
+              lostBeatTimes = 0;
+            } else {
+              lostBeatTimes += 1;
+              // console.log('heartbeat losttime processing', lostBeatTimes, processing)
+              if ((lostBeatTimes > 3 && !processing) || lostBeatTimes > 10) {
+                showDisconnect();
+                connected = false;
+                brokenup();
+              }
+            }
+          }
+          gotMsg = true;
+        };
+
+        xhr.ontimeout = function () {
+          lostBeatTimes += 1;
+        }
+
+        let url = baseUrl + "/heartbeat";
+        xhr.open("GET", url, true);
+        xhr.setRequestHeader("sessionId", sessionId);
+        xhr.send(null);
+      }, 1 * 1000);
+    }
+
+    // connect
+    function showDisconnect() {
+      document.getElementById("bannerDisc").style.display = "block";
+      document.getElementById("nav").style.visibility = "hidden";
+      document.getElementById("bannerConnected").style.visibility = "hidden";
+      document.getElementById("dialog").style.top = "3.2rem";
+      document.getElementById("swDiso").style.display = "none";
+      document.getElementById("swReco").style.display = "block";
+      generating = false;
+      checkTransfer();
+      disableSend();
+    }
+
+    function showConnect() {
+      document.getElementById("bannerDisc").style.display = "none";
+      document.getElementById("nav").style.visibility = "visible";
+      document.getElementById("bannerConnected").style.visibility = "visible";
+      document.getElementById("dialog").style.top = "5.5rem";
+      document.getElementById("navConnect").innerText = "Connected";
+      document.getElementById("dot").classList.remove("loading");
+      document.getElementById("swReco").style.display = "none";
+      document.getElementById("swDiso").style.display = "block";
+    }
+
+    function disableSend() {
+      document.getElementById("btnSend").disabled = true;
+      document.getElementById("btnSend").classList.remove('enable');
+      document.getElementById("btnSendFile").disabled = true;
+      document.getElementById("btnSendFile").classList.remove('enable');
+      document.getElementById("btnSendFolder").disabled = true;
+      document.getElementById("btnSendFolder").classList.remove('enable');
+      board.removeEventListener('dragover', visibleForm);
+    }
+
+    function enableSend() {
+      document.getElementById("btnSend").disabled = false;
+      document.getElementById("btnSend").classList.add('enable');
+      document.getElementById("btnSendFile").disabled = false;
+      document.getElementById("btnSendFile").classList.add('enable');
+      document.getElementById("btnSendFolder").disabled = false;
+      document.getElementById("btnSendFolder").classList.add('enable');
+      board.addEventListener('dragover', visibleForm);
+    }
+
+    function hiddenSubSend() {
+      document.getElementById("btnSendSub").style.display = "none";
+    }
+
+    function startLoading () {
+      document.getElementById("loading").style.visibility = "visible";
+    }
+
+    function endLoading () {
+      document.getElementById("loading").style.visibility = "hidden";
+    }
+
+    function handleClickDisconnect() {
+      let xhr = newXHR();
+      xhr.open("GET", baseUrl + "/disconnect", true);
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState == 4) {
+          if (xhr.status == 200) {
+            console.log("disconnect ok");
+          } else {
+            console.log("disconnect err");
+          }
+        }
+      };
+      xhr.setRequestHeader("sessionId", sessionId);
+      xhr.send(null);
+
+      // showDisconnect();
+      clearInterval(heartInterval);
+      open("about:blank", '_self').close();
+    }
+
+    function brokenup() {
+      console.log('brokenup');
+      for (let i = 0; i < sendItemInfos.length; i++) {
+        let item = sendItemInfos[i];
+        if (item.status !== -1) {
+          try {
+            if (item.xhr) {
+              item.xhr.abort();
+            }
+          } catch (e) {
+            console.log(e);
+          }
+          item.status = -2;
+          refreshView(item);
+        }
+      }
+      for (let i = 0; i < reciveItemInfos.length; i++) {
+        let item = reciveItemInfos[i];
+        if (item.status !== -1) {
+          try {
+            if (item.xhr) {
+              item.xhr.abort();
+            }
+          } catch (e) {
+            console.log(e);
+          }
+          item.status = -2;
+          refreshView(item);
+        }
+      }
+      sendItemInfos = [];
+      reciveItemInfos = [];
+      clearInterval(heartInterval);
+    }
+
+    var navUserAgent = navigator.userAgent;
+    var browserName = navigator.appName;
+    var browserVersion = '' + parseFloat(navigator.appVersion);
+    var majorVersion = parseInt(navigator.appVersion, 10);
+    var tempNameOffset, tempVersionOffset, tempVersion;
+
+    function detectBrowser() {
+      try {
+        if ((tempVersionOffset = navUserAgent.indexOf("Opera")) != -1) {
+          browserName = "Opera";
+          browserVersion = navUserAgent.substring(tempVersionOffset + 6);
+          if ((tempVersionOffset = navUserAgent.indexOf("Version")) != -1)
+            browserVersion = navUserAgent.substring(tempVersionOffset + 8);
+        } else if ((tempVersionOffset = navUserAgent.indexOf("MSIE")) != -1) {
+          browserName = "Microsoft Internet Explorer";
+          browserVersion = navUserAgent.substring(tempVersionOffset + 5);
+        } else if ((tempVersionOffset = navUserAgent.indexOf("Chrome")) != -1) {
+          browserName = "Chrome";
+          browserVersion = navUserAgent.substring(tempVersionOffset + 7);
+        } else if ((tempVersionOffset = navUserAgent.indexOf("Safari")) != -1) {
+          browserName = "Safari";
+          browserVersion = navUserAgent.substring(tempVersionOffset + 7);
+          if ((tempVersionOffset = navUserAgent.indexOf("Version")) != -1)
+            browserVersion = navUserAgent.substring(tempVersionOffset + 8);
+        } else if ((tempVersionOffset = navUserAgent.indexOf("Firefox")) != -1) {
+          browserName = "Firefox";
+          browserVersion = navUserAgent.substring(tempVersionOffset + 8);
+        } else if ((tempNameOffset = navUserAgent.lastIndexOf(' ') + 1) < (tempVersionOffset = navUserAgent.lastIndexOf(
+            '/'))) {
+          browserName = navUserAgent.substring(tempNameOffset, tempVersionOffset);
+          browserVersion = navUserAgent.substring(tempVersionOffset + 1);
+          if (browserName.toLowerCase() == browserName.toUpperCase()) {
+            browserName = navigator.appName;
+          }
+        }
+
+        if ((tempVersion = browserVersion.indexOf(";")) != -1)
+          browserVersion = browserVersion.substring(0, tempVersion);
+        if ((tempVersion = browserVersion.indexOf(" ")) != -1)
+          browserVersion = browserVersion.substring(0, tempVersion);
+      } catch (e) {
+        console.log(e);
+      }
+    }
+
+    function register() {
+      detectBrowser();
+      let result =
+        `{"client_name": "MxPlayer\'PC", "browserName": "${browserName}", "browserVersion": "${browserVersion}", "browserAgent": "${navUserAgent}"}`;
+      let xhr = newXHR();
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState == 4) {
+          if (xhr.status == 200) {
+            result = JSON.parse(xhr.responseText);
+            let serverName = result.name;
+            sessionId = result.sessionId;
+            hotspotName = result.hotspotName;
+            document.getElementById("navPhoneName").innerText = serverName;
+            document.getElementById("bannerPhoneName").innerText = serverName;
+            document.getElementById("hotspotName").innerText = hotspotName;
+            connected = true;
+            showConnect();
+            enableSend();
+            visibleForm();
+            startHeartBeat();
+          } else if (xhr.status == 403) {
+            if (xhr.getResponseHeader("sessionExist") == "1") {
+              alert("You are already connected, cannot open the webpage repeatedly!");
+            }
+          }
+        } else {
+          console.log("registry failed, refresh");
+        }
+      };
+      xhr.open("POST", baseUrl + "/register", true);
+      xhr.send(result.toString());
+    }
+
+    window.onload = function () {
+      register();
+      console.log("platform: " + window.navigator.platform);
+    };
+
+    window.onbeforeunload = function () {
+      let data = `{"sessionId": "${sessionId}"}`;
+      navigator.sendBeacon(baseUrl + "/leave", data);
+    };
+  </script>
+</body>
+
+</html>

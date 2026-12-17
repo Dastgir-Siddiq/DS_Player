@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.mxtech.preference.AppCompatPreference android:persistent="false" android:title="@string/app_name" android:key="about_app_version" android:summary="@string/ds_version_summary" />
+    <com.mxtech.preference.AppCompatPreference android:persistent="false" android:title="@string/ds_developer_title" android:key="about_developer" android:summary="@string/ds_developer_name" />
+    <com.mxtech.preference.AppCompatPreference android:persistent="false" android:title="@string/ds_repo_title" android:key="about_repository" android:summary="@string/ds_repo_url" />
+    <com.mxtech.preference.AppCompatPreference android:persistent="false" android:title="@string/ds_check_update_title" android:key="about_check_update" android:summary="@string/ds_check_update_summary" />
+</PreferenceScreen>

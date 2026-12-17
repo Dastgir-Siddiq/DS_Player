@@ -1,0 +1,16 @@
+{
+  "client_id" : "ff66e1ba-3662-45c4-87d9-36ce1f94db1f",
+  "redirect_uri" : "msauth://com.ds.player/QliLCS99ztbx4pwen3U3NT7wZGE%3D",
+  "authorities": [
+    {
+      "type": "AAD",
+      "audience": {
+        "type": "AzureADandPersonalMicrosoftAccount"
+      },
+      "default": true
+    }
+  ],
+  "authorization_user_agent": "DEFAULT",
+  "broker_redirect_uri_registered": true,
+  "account_mode": "MULTIPLE"
+}
