@@ -1,6 +1,5 @@
 # DS Player
 
-A customized Android video player (**Version 1.0.0**) developed by **Dastgir Siddiq**.
 
 ## Features
 
