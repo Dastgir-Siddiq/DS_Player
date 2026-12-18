@@ -3,7 +3,6 @@
 
 ## Features
 
-- **Clean Green Theme & Branding**: Custom **DS Player** branding with a green visual theme and icon set, with Help and Legal sections removed.
 - **Built-in Audio & Video Codecs**: Integrated custom codec pack for broad format and audio playback without requiring separate codec downloads.
 - **Online Subtitles**: Search and download subtitles online directly within the player.
 - **Embedded Poster Thumbnails**: Automatically displays embedded movie and show poster artwork in your media library.
@@ -22,4 +21,3 @@
   - Year
   - Media title
   - Show, Season, and Episode (for TV series)
-- **About & In-App Updates**: Dedicated **Settings → About** section showing version info, developer credits, GitHub link, and **Check for updates** support.
