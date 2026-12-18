@@ -21,3 +21,5 @@
   - Year
   - Media title
   - Show, Season, and Episode (for TV series)
+  
+**Note :** To used the above Metadata Fields and Thumbnails in this app, you should have processed the files in Media Organizer app, so it will embed the Metadata Fields and Thumbnails in the files.
